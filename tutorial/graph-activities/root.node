@@ -1,0 +1,2175 @@
+{
+  "fileVersion": "1.0",
+  "metadata": {
+    "created": "2026-12-01T22:23:12.067Z",
+    "modified": "2026-12-01T22:23:12.067Z",
+    "author": "",
+    "tags": [
+      "tutorial",
+      "showcase"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "tutorial-graph-activities-declaration",
+      "type": "root",
+      "label": "Graph-shaped activities",
+      "position": {
+        "x": -640,
+        "y": 0
+      },
+      "width": 300,
+      "height": 200,
+      "ports": [
+        {
+          "id": "default-view",
+          "key": "default-view",
+          "label": "default-view",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 55,
+          "role": "default-view"
+        },
+        {
+          "id": "summary-view",
+          "key": "summary-view",
+          "label": "summary-view",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "role": "shared-summary"
+        },
+        {
+          "id": "icon-view",
+          "key": "icon-view",
+          "label": "icon-view",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 85,
+          "role": "shared-icon"
+        },
+        {
+          "id": "glyph",
+          "key": "glyph",
+          "label": "glyph",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 100,
+          "role": "shared-glyph"
+        },
+        {
+          "id": "ground",
+          "key": "ground",
+          "label": "ground",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 115,
+          "role": "ground"
+        },
+        {
+          "id": "surfaces",
+          "key": "surfaces",
+          "label": "surfaces",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "role": "surface",
+          "allowedEdgeTypes": [
+            "surface"
+          ],
+          "metadata": {
+            "structural": true,
+            "relationship": true,
+            "role": "surface",
+            "required": false,
+            "repeatable": true,
+            "behaviors": [
+              {
+                "trigger": "drag-create",
+                "action": "create-node",
+                "nodeType": "view",
+                "targetPort": "root"
+              }
+            ]
+          }
+        },
+        {
+          "id": "default-handle",
+          "key": "default-handle",
+          "label": "default handle",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 195,
+          "role": "default-handle",
+          "allowedEdgeTypes": [
+            "reference"
+          ],
+          "metadata": {
+            "structural": true,
+            "relationship": true,
+            "role": "default-handle",
+            "required": false,
+            "repeatable": false,
+            "behaviors": [
+              {
+                "trigger": "drag-create",
+                "action": "create-node",
+                "nodeType": "graphReference",
+                "targetPort": "root"
+              }
+            ]
+          }
+        },
+        {
+          "id": "boundary-begin",
+          "key": "boundary-begin",
+          "label": "boundary begin",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 300,
+          "role": "membrane-control",
+          "allowedEdgeTypes": [
+            "membrane"
+          ],
+          "metadata": {
+            "structural": true,
+            "relationship": true,
+            "role": "membrane-control",
+            "required": false,
+            "repeatable": false,
+            "behaviors": [
+              {
+                "trigger": "drag-create",
+                "action": "create-node",
+                "nodeType": "membrane",
+                "targetPort": "root"
+              }
+            ]
+          }
+        },
+        {
+          "id": "boundary-end",
+          "key": "boundary-end",
+          "label": "boundary end",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 135,
+          "role": "membrane-control",
+          "allowedEdgeTypes": [
+            "membrane"
+          ],
+          "metadata": {
+            "structural": true,
+            "relationship": true,
+            "role": "membrane-control",
+            "required": false,
+            "repeatable": false,
+            "behaviors": [
+              {
+                "trigger": "drag-create",
+                "action": "create-node",
+                "nodeType": "membrane",
+                "targetPort": "root"
+              }
+            ]
+          }
+        },
+        {
+          "id": "port",
+          "key": "port",
+          "label": "port",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 225,
+          "role": "exposes-port",
+          "allowedEdgeTypes": [
+            "reference"
+          ],
+          "metadata": {
+            "structural": true,
+            "relationship": true,
+            "role": "exposes-port",
+            "required": false,
+            "repeatable": true,
+            "behaviors": [
+              {
+                "trigger": "drag-create",
+                "action": "create-node",
+                "nodeType": "port",
+                "targetPort": "root"
+              }
+            ]
+          }
+        },
+        {
+          "id": "event:graph.changed",
+          "key": "event:graph.changed",
+          "label": "Graph changed",
+          "direction": "output",
+          "dataType": "event",
+          "role": "emits-event",
+          "allowedEdgeTypes": [
+            "invokes"
+          ],
+          "metadata": {
+            "structural": true,
+            "relationship": true,
+            "role": "emits-event",
+            "required": false,
+            "repeatable": true,
+            "eventKey": "graph.changed",
+            "behaviors": [
+              {
+                "trigger": "drag-create",
+                "action": "create-node",
+                "nodeType": "method",
+                "targetPort": "invokes"
+              }
+            ]
+          }
+        },
+        {
+          "id": "event:graph.structure.changed",
+          "key": "event:graph.structure.changed",
+          "label": "Graph structure changed",
+          "direction": "output",
+          "dataType": "event",
+          "role": "emits-event",
+          "allowedEdgeTypes": [
+            "invokes"
+          ],
+          "metadata": {
+            "structural": true,
+            "relationship": true,
+            "role": "emits-event",
+            "required": false,
+            "repeatable": true,
+            "eventKey": "graph.structure.changed",
+            "behaviors": [
+              {
+                "trigger": "drag-create",
+                "action": "create-node",
+                "nodeType": "method",
+                "targetPort": "invokes"
+              }
+            ]
+          }
+        },
+        {
+          "id": "environment",
+          "key": "environment",
+          "label": "environment",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 45,
+          "role": "environment",
+          "allowedEdgeTypes": [
+            "environment"
+          ],
+          "metadata": {
+            "structural": true,
+            "relationship": true,
+            "role": "environment",
+            "required": false,
+            "repeatable": false,
+            "behaviors": [
+              {
+                "trigger": "drag-create",
+                "action": "create-node",
+                "nodeType": "face",
+                "targetPort": "root"
+              }
+            ]
+          }
+        }
+      ],
+      "handles": [
+        {
+          "id": "default-view",
+          "key": "default-view",
+          "label": "default-view",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 55,
+          "role": "default-view",
+          "portId": "default-view"
+        },
+        {
+          "id": "summary-view",
+          "key": "summary-view",
+          "label": "summary-view",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "role": "shared-summary",
+          "portId": "summary-view"
+        },
+        {
+          "id": "icon-view",
+          "key": "icon-view",
+          "label": "icon-view",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 85,
+          "role": "shared-icon",
+          "portId": "icon-view"
+        },
+        {
+          "id": "glyph",
+          "key": "glyph",
+          "label": "glyph",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 100,
+          "role": "shared-glyph",
+          "portId": "glyph"
+        },
+        {
+          "id": "ground",
+          "key": "ground",
+          "label": "ground",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 115,
+          "role": "ground",
+          "portId": "ground"
+        },
+        {
+          "id": "surfaces",
+          "key": "surfaces",
+          "label": "surfaces",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "role": "surface",
+          "allowedEdgeTypes": [
+            "surface"
+          ],
+          "metadata": {
+            "structural": true,
+            "relationship": true,
+            "role": "surface",
+            "required": false,
+            "repeatable": true,
+            "behaviors": [
+              {
+                "trigger": "drag-create",
+                "action": "create-node",
+                "nodeType": "view",
+                "targetPort": "root"
+              }
+            ]
+          },
+          "portId": "surfaces"
+        },
+        {
+          "id": "default-handle",
+          "key": "default-handle",
+          "label": "default handle",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 195,
+          "role": "default-handle",
+          "allowedEdgeTypes": [
+            "reference"
+          ],
+          "metadata": {
+            "structural": true,
+            "relationship": true,
+            "role": "default-handle",
+            "required": false,
+            "repeatable": false,
+            "behaviors": [
+              {
+                "trigger": "drag-create",
+                "action": "create-node",
+                "nodeType": "graphReference",
+                "targetPort": "root"
+              }
+            ]
+          },
+          "portId": "default-handle"
+        },
+        {
+          "id": "boundary-begin",
+          "key": "boundary-begin",
+          "label": "boundary begin",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 300,
+          "role": "membrane-control",
+          "allowedEdgeTypes": [
+            "membrane"
+          ],
+          "metadata": {
+            "structural": true,
+            "relationship": true,
+            "role": "membrane-control",
+            "required": false,
+            "repeatable": false,
+            "behaviors": [
+              {
+                "trigger": "drag-create",
+                "action": "create-node",
+                "nodeType": "membrane",
+                "targetPort": "root"
+              }
+            ]
+          },
+          "portId": "boundary-begin"
+        },
+        {
+          "id": "boundary-end",
+          "key": "boundary-end",
+          "label": "boundary end",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 135,
+          "role": "membrane-control",
+          "allowedEdgeTypes": [
+            "membrane"
+          ],
+          "metadata": {
+            "structural": true,
+            "relationship": true,
+            "role": "membrane-control",
+            "required": false,
+            "repeatable": false,
+            "behaviors": [
+              {
+                "trigger": "drag-create",
+                "action": "create-node",
+                "nodeType": "membrane",
+                "targetPort": "root"
+              }
+            ]
+          },
+          "portId": "boundary-end"
+        },
+        {
+          "id": "port",
+          "key": "port",
+          "label": "port",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 225,
+          "role": "exposes-port",
+          "allowedEdgeTypes": [
+            "reference"
+          ],
+          "metadata": {
+            "structural": true,
+            "relationship": true,
+            "role": "exposes-port",
+            "required": false,
+            "repeatable": true,
+            "behaviors": [
+              {
+                "trigger": "drag-create",
+                "action": "create-node",
+                "nodeType": "port",
+                "targetPort": "root"
+              }
+            ]
+          },
+          "portId": "port"
+        },
+        {
+          "id": "event:graph.changed",
+          "key": "event:graph.changed",
+          "label": "Graph changed",
+          "direction": "output",
+          "dataType": "event",
+          "role": "emits-event",
+          "allowedEdgeTypes": [
+            "invokes"
+          ],
+          "metadata": {
+            "structural": true,
+            "relationship": true,
+            "role": "emits-event",
+            "required": false,
+            "repeatable": true,
+            "eventKey": "graph.changed",
+            "behaviors": [
+              {
+                "trigger": "drag-create",
+                "action": "create-node",
+                "nodeType": "method",
+                "targetPort": "invokes"
+              }
+            ]
+          },
+          "portId": "event:graph.changed"
+        },
+        {
+          "id": "event:graph.structure.changed",
+          "key": "event:graph.structure.changed",
+          "label": "Graph structure changed",
+          "direction": "output",
+          "dataType": "event",
+          "role": "emits-event",
+          "allowedEdgeTypes": [
+            "invokes"
+          ],
+          "metadata": {
+            "structural": true,
+            "relationship": true,
+            "role": "emits-event",
+            "required": false,
+            "repeatable": true,
+            "eventKey": "graph.structure.changed",
+            "behaviors": [
+              {
+                "trigger": "drag-create",
+                "action": "create-node",
+                "nodeType": "method",
+                "targetPort": "invokes"
+              }
+            ]
+          },
+          "portId": "event:graph.structure.changed"
+        },
+        {
+          "id": "environment",
+          "key": "environment",
+          "label": "environment",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 45,
+          "role": "environment",
+          "allowedEdgeTypes": [
+            "environment"
+          ],
+          "metadata": {
+            "structural": true,
+            "relationship": true,
+            "role": "environment",
+            "required": false,
+            "repeatable": false,
+            "behaviors": [
+              {
+                "trigger": "drag-create",
+                "action": "create-node",
+                "nodeType": "face",
+                "targetPort": "root"
+              }
+            ]
+          },
+          "portId": "environment"
+        }
+      ],
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "tutorial-graph-activities-declaration",
+          "nodeId": "tutorial-graph-activities",
+          "name": "Graph-shaped activities",
+          "version": "1.0.0",
+          "description": "Eight made-up jobs done on a graph: thinking, knowledge, documents, workflows, AI, calculation, data and a workspace. Each card opens a demo that says what a visitor can try, what was tested and what was not.",
+          "updatedAt": "2026-12-01T22:23:12.057Z"
+        },
+        "intent": {
+          "kind": "collection",
+          "scope": "public"
+        },
+        "dependencies": {
+          "nodeTypes": [
+            "declaration",
+            "view",
+            "glyph",
+            "content",
+            "bridge",
+            "method",
+            "collection",
+            "portal"
+          ],
+          "portContracts": [
+            "core"
+          ],
+          "schemaVersions": {
+            "nodes": ">=1.0.0",
+            "ports": ">=1.0.0"
+          },
+          "optional": []
+        },
+        "authority": {
+          "mutation": {
+            "allowCreate": true,
+            "allowUpdate": true,
+            "allowDelete": true,
+            "appendOnly": false
+          },
+          "actors": {
+            "humans": true,
+            "agents": true,
+            "tools": true
+          },
+          "styleAuthority": "descriptive",
+          "history": {
+            "rewriteAllowed": false,
+            "squashAllowed": false
+          }
+        },
+        "settings": {
+          "layout": {
+            "mode": "manual",
+            "direction": "DOWN",
+            "defaultLayout": "layered",
+            "edgeLaneGapPx": 10,
+            "serpentine": {
+              "maxPerRow": 6
+            },
+            "cycleFallback": {
+              "enabled": true
+            },
+            "elk": {
+              "algorithm": "fixed",
+              "edgeRouting": "ORTHOGONAL",
+              "portConstraints": "FIXED_SIDE",
+              "nodeSpacing": 120,
+              "layeredEdgeSpacing": 80
+            }
+          },
+          "theme": null,
+          "backgroundImage": null,
+          "defaultNodeColor": "#1976d2",
+          "defaultEdgeColor": "",
+          "snapToGrid": false,
+          "gridSize": 20,
+          "edgeRouting": "auto"
+        },
+        "document": {
+          "url": "tlz://twilite.zone/tutorial/graph-activities/root.node"
+        },
+        "visibilityRole": "editor",
+        "events": [
+          {
+            "eventKey": "graph.changed",
+            "label": "Graph changed",
+            "payloadContract": {
+              "type": "object"
+            }
+          },
+          {
+            "eventKey": "graph.structure.changed",
+            "label": "Graph structure changed",
+            "payloadContract": {
+              "type": "object"
+            }
+          }
+        ],
+        "root": {
+          "kind": "graph",
+          "targetMode": "artifact",
+          "artifactKind": "collection",
+          "interfaceContract": {
+            "version": 1,
+            "implicitRootPort": true
+          },
+          "defaultSurfaceId": "web",
+          "landingSurfaceId": "landing",
+          "surfaces": [
+            {
+              "id": "detail",
+              "kind": "view",
+              "payload": "node.web.detail",
+              "viewNodeId": "tutorial-graph-activities-detail"
+            },
+            {
+              "id": "summary",
+              "kind": "view",
+              "payload": "node.web.summary",
+              "viewNodeId": "tutorial-graph-activities-summary"
+            },
+            {
+              "id": "glyph",
+              "kind": "glyph",
+              "payload": "node.web.glyph",
+              "viewNodeId": "tutorial-graph-activities-glyph"
+            },
+            {
+              "id": "landing",
+              "kind": "content",
+              "payload": "node.web.landing",
+              "viewNodeId": "tutorial-graph-activities-landing"
+            }
+          ]
+        },
+        "membrane": {
+          "bounds": {
+            "x": -720,
+            "y": -753,
+            "width": 2720,
+            "height": 2676
+          },
+          "clip": true
+        }
+      }
+    },
+    {
+      "id": "tutorial-graph-activities-detail",
+      "type": "face",
+      "label": "Interface",
+      "position": {
+        "x": -640,
+        "y": 240
+      },
+      "width": 600,
+      "height": 590,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "portId": "root"
+        }
+      ],
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "tutorial-graph-activities"
+        },
+        "view": {
+          "intent": "node",
+          "payload": "node.web.detail",
+          "scroll": "page"
+        },
+        "semanticLevel": "detail",
+        "content": {
+          "kind": "html",
+          "value": "<div style='container-type:inline-size;width:100%;height:100%'><div style='box-sizing:border-box;width:100%;height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:4cqw;border-radius:1cqw;background:#f4edf9;border-top:1.2cqw solid #7543a4;display:flex;flex-direction:column;gap:2cqw'><div style='display:flex;justify-content:space-between;align-items:baseline;gap:2cqw'><div style='min-width:0'><div style='font-size:2.2cqw;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#7543a4'>Collection</div><div style='font-weight:600;font-size:4cqw;line-height:1.2;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>Graph-shaped activities</div></div><div style='font-size:2.2cqw;color:#64748b;white-space:nowrap'>8 graphs</div></div><div style='flex:1;min-height:0;overflow:auto'><div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(40cqw,1fr));gap:1.4cqw;align-content:start'><a href='tlz://twilite.zone/products/twilite/project/repair-cafe-wall/root.node' style='display:flex;gap:2.2cqw;align-items:flex-start;box-sizing:border-box;min-height:18.2cqw;padding:1.6cqw 2.1cqw;border:1px solid #e2e8f0;border-radius:1.2cqw;background:#f4edf9;border-left:.65cqw solid #345B9E;text-decoration:none;color:inherit;min-width:0;overflow:hidden'><span style='flex:none;width:6.2cqw;height:6.2cqw;border-radius:1.6cqw;background:#345B9E22;color:#345B9E;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:3cqw'>R</span><span style='min-width:0'><span style='display:block;overflow-wrap:anywhere;font-weight:800;font-size:3.3cqw;line-height:1.2;color:#0f172a'>Repair café decision wall</span><span style='display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:2.6cqw;line-height:1.3;color:#64748b'>A made-up neighborhood repair café chooses how to start. Follow the ideas to the options, weigh them, then choose one. The page shows each option’s strengths and drawbacks; it never chooses.</span></span></a><a href='tlz://twilite.zone/products/twilite/project/night-sky/root.node' style='display:flex;gap:2.2cqw;align-items:flex-start;box-sizing:border-box;min-height:18.2cqw;padding:1.6cqw 2.1cqw;border:1px solid #e2e8f0;border-radius:1.2cqw;background:#f4edf9;border-left:.65cqw solid #6653A3;text-decoration:none;color:inherit;min-width:0;overflow:hidden'><span style='flex:none;width:6.2cqw;height:6.2cqw;border-radius:1.6cqw;background:#6653A322;color:#6653A3;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:3cqw'>L</span><span style='min-width:0'><span style='display:block;overflow-wrap:anywhere;font-weight:800;font-size:3.3cqw;line-height:1.2;color:#0f172a'>Learning the night sky</span><span style='display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:2.6cqw;line-height:1.3;color:#64748b'>A made-up learner’s study guide to the night sky. Change how well one idea is known and the guide says where to start next. Two ideas are backed by NASA pages; the rest are the learner’s own notes. It gives no score.</span></span></a><a href='tlz://twilite.zone/products/twilite/project/repair-cafe-guide/root.node' style='display:flex;gap:2.2cqw;align-items:flex-start;box-sizing:border-box;min-height:18.2cqw;padding:1.6cqw 2.1cqw;border:1px solid #e2e8f0;border-radius:1.2cqw;background:#f4edf9;border-left:.65cqw solid #a63129;text-decoration:none;color:inherit;min-width:0;overflow:hidden'><span style='flex:none;width:6.2cqw;height:6.2cqw;border-radius:1.6cqw;background:#a6312922;color:#a63129;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:3cqw'>R</span><span style='min-width:0'><span style='display:block;overflow-wrap:anywhere;font-weight:800;font-size:3.3cqw;line-height:1.2;color:#0f172a'>Repair café pilot guide</span><span style='display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:2.6cqw;line-height:1.3;color:#64748b'>An illustrated guide to a made-up repair café’s pilot afternoon. The article is built from separate cards: change one section and only that part of the article changes. The drawings were made for this demo.</span></span></a><a href='tlz://twilite.zone/products/twilite/project/stockroom-exercise/root.node' style='display:flex;gap:2.2cqw;align-items:flex-start;box-sizing:border-box;min-height:18.2cqw;padding:1.6cqw 2.1cqw;border:1px solid #e2e8f0;border-radius:1.2cqw;background:#f4edf9;border-left:.65cqw solid #7543a4;text-decoration:none;color:inherit;min-width:0;overflow:hidden'><span style='flex:none;width:6.2cqw;height:6.2cqw;border-radius:1.6cqw;background:#7543a422;color:#7543a4;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:3cqw'>S</span><span style='min-width:0'><span style='display:block;overflow-wrap:anywhere;font-weight:800;font-size:3.3cqw;line-height:1.2;color:#0f172a'>Stockroom Reorder Exercise</span><span style='display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:2.6cqw;line-height:1.3;color:#64748b'>A user exercise: give this graph to your AI and watch it follow a Question, a small workflow and an approval gate. It reads a stockroom snapshot, works out what to reorder, proves the answer, and asks before it hands anything back. Nothing is saved anywhere.</span></span></a><a href='tlz://twilite.zone/products/twilite/project/customer-requests/root.node' style='display:flex;gap:2.2cqw;align-items:flex-start;box-sizing:border-box;min-height:18.2cqw;padding:1.6cqw 2.1cqw;border:1px solid #e2e8f0;border-radius:1.2cqw;background:#f4edf9;border-left:.65cqw solid #7543a4;text-decoration:none;color:inherit;min-width:0;overflow:hidden'><span style='flex:none;width:6.2cqw;height:6.2cqw;border-radius:1.6cqw;background:#7543a422;color:#7543a4;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:3cqw'>R</span><span style='min-width:0'><span style='display:block;overflow-wrap:anywhere;font-weight:800;font-size:3.3cqw;line-height:1.2;color:#0f172a'>Repair café request inbox</span><span style='display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:2.6cqw;line-height:1.3;color:#64748b'>Messages sent to a made-up neighborhood repair café, for your own AI to sort and for you to check. To run it, follow the card named Start here. It holds no earlier answers.</span></span></a><a href='tlz://twilite.zone/products/twilite/project/repair-capacity/root.node' style='display:flex;gap:2.2cqw;align-items:flex-start;box-sizing:border-box;min-height:18.2cqw;padding:1.6cqw 2.1cqw;border:1px solid #e2e8f0;border-radius:1.2cqw;background:#f4edf9;border-left:.65cqw solid #7543a4;text-decoration:none;color:inherit;min-width:0;overflow:hidden'><span style='flex:none;width:6.2cqw;height:6.2cqw;border-radius:1.6cqw;background:#7543a422;color:#7543a4;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:3cqw'>H</span><span style='min-width:0'><span style='display:block;overflow-wrap:anywhere;font-weight:800;font-size:3.3cqw;line-height:1.2;color:#0f172a'>How many repairs can the café take?</span><span style='display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:2.6cqw;line-height:1.3;color:#64748b'>A planning calculator for a made-up neighborhood repair café. Change a number or connect another limit: a script works out how many bookings to accept from what is connected, and marks the path that limits it.</span></span></a><a href='tlz://twilite.zone/products/twilite/project/parts-supply/root.node' style='display:flex;gap:2.2cqw;align-items:flex-start;box-sizing:border-box;min-height:18.2cqw;padding:1.6cqw 2.1cqw;border:1px solid #e2e8f0;border-radius:1.2cqw;background:#f4edf9;border-left:.65cqw solid #7543a4;text-decoration:none;color:inherit;min-width:0;overflow:hidden'><span style='flex:none;width:6.2cqw;height:6.2cqw;border-radius:1.6cqw;background:#7543a422;color:#7543a4;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:3cqw'>W</span><span style='min-width:0'><span style='display:block;overflow-wrap:anywhere;font-weight:800;font-size:3.3cqw;line-height:1.2;color:#0f172a'>Waiting for repair parts</span><span style='display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:2.6cqw;line-height:1.3;color:#64748b'>A made-up repair café parts supply: three suppliers, five parts and four repair orders. Delay a supplier and see which repairs are blocked and which have another supplier listed, or pick an order and see its suppliers, with the made-up record behind each connection.</span></span></a><a href='tlz://twilite.zone/tutorial/interface/cafe-workspace/root.node' style='display:flex;gap:2.2cqw;align-items:flex-start;box-sizing:border-box;min-height:18.2cqw;padding:1.6cqw 2.1cqw;border:1px solid #e2e8f0;border-radius:1.2cqw;background:#f4edf9;border-left:.65cqw solid #7543a4;text-decoration:none;color:inherit;min-width:0;overflow:hidden'><span style='flex:none;width:6.2cqw;height:6.2cqw;border-radius:1.6cqw;background:#7543a422;color:#7543a4;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:3cqw'>T</span><span style='min-width:0'><span style='display:block;overflow-wrap:anywhere;font-weight:800;font-size:3.3cqw;line-height:1.2;color:#0f172a'>The café workspace</span><span style='display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:2.6cqw;line-height:1.3;color:#64748b'>The front door of a made-up neighborhood repair café: one card for each area of its work, each opening a published demo beside this page. Open two or three, then zoom out to see them side by side.</span></span></a></div></div></div></div>"
+        },
+        "memo": "",
+        "link": ""
+      }
+    },
+    {
+      "id": "tutorial-graph-activities-summary",
+      "type": "face",
+      "label": "Interface Summary",
+      "position": {
+        "x": 1440,
+        "y": 0
+      },
+      "width": 480,
+      "height": 472,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "portId": "root"
+        }
+      ],
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "tutorial-graph-activities"
+        },
+        "view": {
+          "intent": "node",
+          "payload": "node.web.summary"
+        },
+        "semanticLevel": "summary",
+        "content": {
+          "kind": "html",
+          "value": "<div style='container-type:inline-size;width:100%;height:100%'><div style='box-sizing:border-box;width:100%;height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:4cqw;border-radius:1cqw;background:#f4edf9;border:.8cqw solid #7543a4;display:flex;flex-direction:column;gap:3cqw;overflow:hidden'><div style='flex:none;font:700 6cqw/1.1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#7543a4'>Collection</div><div style='flex:none;font:850 8.5cqw/1.02 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:-.01em;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>Graph-shaped activities</div><div style='flex:none;font:700 6.5cqw/1.2 system-ui,sans-serif;color:#334155'>8 graphs</div><div style='flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-wrap:wrap;gap:2cqw;align-content:flex-start'><a href='tlz://twilite.zone/products/twilite/project/repair-cafe-wall/root.node' title='Repair café decision wall' aria-label='Repair café decision wall' style='box-sizing:border-box;max-width:100%;padding:1.2cqw 3cqw;border-radius:9cqw;background:#345B9E1a;border:.5cqw solid #345B9E66;color:#0f172a;font:700 6cqw/1.25 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>Repair café decision wall</a><a href='tlz://twilite.zone/products/twilite/project/night-sky/root.node' title='Learning the night sky' aria-label='Learning the night sky' style='box-sizing:border-box;max-width:100%;padding:1.2cqw 3cqw;border-radius:9cqw;background:#6653A31a;border:.5cqw solid #6653A366;color:#0f172a;font:700 6cqw/1.25 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>Learning the night sky</a><a href='tlz://twilite.zone/products/twilite/project/repair-cafe-guide/root.node' title='Repair café pilot guide' aria-label='Repair café pilot guide' style='box-sizing:border-box;max-width:100%;padding:1.2cqw 3cqw;border-radius:9cqw;background:#a631291a;border:.5cqw solid #a6312966;color:#0f172a;font:700 6cqw/1.25 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>Repair café pilot guide</a><a href='tlz://twilite.zone/products/twilite/project/stockroom-exercise/root.node' title='Stockroom Reorder Exercise' aria-label='Stockroom Reorder Exercise' style='box-sizing:border-box;max-width:100%;padding:1.2cqw 3cqw;border-radius:9cqw;background:#7543a41a;border:.5cqw solid #7543a466;color:#0f172a;font:700 6cqw/1.25 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>Stockroom Reorder Exercise</a><span style='padding:1.2cqw 3cqw;font:700 6cqw/1.25 system-ui,sans-serif;color:#475569;white-space:nowrap'>+4 more</span></div></div></div>"
+        },
+        "memo": "",
+        "link": ""
+      }
+    },
+    {
+      "id": "tutorial-graph-activities-glyph",
+      "type": "glyph",
+      "label": "Interface glyph",
+      "position": {
+        "x": -320,
+        "y": 0
+      },
+      "width": 90,
+      "height": 90,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "portId": "root"
+        }
+      ],
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "tutorial-graph-activities"
+        },
+        "glyph": {
+          "kind": "svg",
+          "value": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\"><path d=\"M14 16H106V42H14ZM14 48H106V74H14ZM14 80H106V106H14Z\" fill=\"#fff\"/></svg>",
+          "color": "#7543a4"
+        },
+        "view": {
+          "payload": "node.web.glyph"
+        }
+      }
+    },
+    {
+      "id": "tutorial-graph-activities-landing",
+      "type": "content",
+      "label": "Graph-shaped activities landing",
+      "position": {
+        "x": 1440,
+        "y": 340
+      },
+      "width": 360,
+      "height": 140,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 270
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 270,
+          "portId": "root"
+        }
+      ],
+      "visible": false,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "tutorial-graph-activities"
+        },
+        "content": {
+          "kind": "markdown",
+          "value": "# Graph-shaped activities\n\nEight made-up jobs for a neighborhood repair café, each done on a graph. The graph is the architecture, not the style.\n\n**Think.** A decision wall, a study guide, and an illustrated pilot guide.\n\n**Run.** A workflow, an AI sorting an inbox, and a calculator.\n\n**Connect.** Parts and suppliers, and a workspace that opens the rest side by side.\n\nLeft to right and top to bottom is the order to try them. Each card says what a visitor can do, what was tested and what was not. The café and its people are invented.\n\nThis graph is a collection. Each tile is a portal it contains, and what a tile shows is read from the graph behind it, so nothing here is a copy."
+        },
+        "_placement": {
+          "version": 1,
+          "state": "manually-shaped",
+          "source": "manual",
+          "updatedAt": 1791502752029,
+          "reason": "node-drag"
+        }
+      }
+    },
+    {
+      "id": "tutorial-graph-activities-collection",
+      "type": "collection",
+      "label": "Interface",
+      "position": {
+        "x": 1440,
+        "y": 500
+      },
+      "width": 300,
+      "height": 120,
+      "visible": false,
+      "showLabel": true,
+      "data": {
+        "title": "Graph-shaped activities",
+        "body": "Eight demos of graph-shaped work, in the order to try them.",
+        "sort": "order",
+        "includeFolder": false,
+        "sourcesSummary": "8 portals · 8 members",
+        "identity": {
+          "graphId": "tutorial-graph-activities",
+          "nodeId": "tutorial-graph-activities-collection"
+        },
+        "classRef": "tlz://twilite.zone/library/classes/nodes/collection/collection.node-class.node"
+      },
+      "ports": [
+        {
+          "id": "members",
+          "key": "members",
+          "label": "members",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "portal"
+            ]
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 250
+        }
+      ],
+      "handles": [
+        {
+          "id": "members",
+          "key": "members",
+          "label": "members",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "portal"
+            ]
+          },
+          "portId": "members"
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          },
+          "portId": "part-of"
+        },
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 250,
+          "portId": "root"
+        }
+      ]
+    },
+    {
+      "id": "tutorial-graph-activities-environment",
+      "type": "face",
+      "label": "Interface environment",
+      "position": {
+        "x": 1440,
+        "y": 860
+      },
+      "width": 360,
+      "height": 170,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "portId": "root"
+        }
+      ],
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "tutorial-graph-activities"
+        },
+        "view": {
+          "intent": "node",
+          "payload": "node.web.environment",
+          "fit": "window"
+        },
+        "content": {
+          "kind": "html",
+          "value": "<div style='container-type:inline-size;width:100%;height:100%'><div style='position:relative;box-sizing:border-box;width:100%;height:100%;overflow:hidden;background-color:#1c1733;background-image:radial-gradient(90cqw 55cqw at 12% -8%,color-mix(in srgb,#6d28d9 42%,transparent),transparent),repeating-linear-gradient(0deg,transparent 0,transparent 5.6cqw,color-mix(in srgb,#e9c46a 7%,transparent) 5.6cqw,color-mix(in srgb,#e9c46a 7%,transparent) 5.72cqw);font-family:Inter,system-ui,Segoe UI,Helvetica Neue,Arial,sans-serif;color:#f4eefc'><div style='position:absolute;left:4cqw;top:3cqw;font:800 1.4cqw/1.2 Inter,system-ui,Segoe UI,Helvetica Neue,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#e9c46a'>Showcase · Eight demos</div><div style='position:absolute;left:4cqw;top:5cqw;font:500 4.7cqw/1 Georgia,Iowan Old Style,Palatino Linotype,Times New Roman,serif;letter-spacing:-.02em;white-space:nowrap'>Graph-shaped activities</div><div style='position:absolute;left:4cqw;width:38.23cqw;top:12.6cqw;font:italic 400 2cqw/1.35 Georgia,Iowan Old Style,Palatino Linotype,Times New Roman,serif;color:#d9cdf0'>Eight made-up jobs, each done on a graph. Open one and try it.</div><div style='position:absolute;left:25cqw;top:20cqw;width:53.68cqw;height:33.82cqw;box-sizing:border-box;border-radius:2cqw;background:color-mix(in srgb,#e9c46a 6%,#1c1733);border:.28cqw solid color-mix(in srgb,#e9c46a 26%,#1c1733)'></div><div style='position:absolute;left:41.83cqw;top:11.4cqw;height:8.6cqw;display:flex;align-items:flex-end;gap:.35cqw'><i style='display:block;width:1.5cqw;height:7.7cqw;background:#e9c46a;border-radius:.25cqw .25cqw 0 0;box-shadow:inset -.2cqw 0 0 rgba(0,0,0,.28)'></i><i style='display:block;width:1.95cqw;height:9.1cqw;background:#4c1d95;border-radius:.25cqw .25cqw 0 0;box-shadow:inset -.2cqw 0 0 rgba(0,0,0,.28)'></i><i style='display:block;width:2.4cqw;height:6.3cqw;background:#8b5cf6;border-radius:.25cqw .25cqw 0 0;box-shadow:inset -.2cqw 0 0 rgba(0,0,0,.28)'></i><i style='display:block;width:2.85cqw;height:8.4cqw;background:#c4b5fd;border-radius:.25cqw .25cqw 0 0;box-shadow:inset -.2cqw 0 0 rgba(0,0,0,.28)'></i><i style='display:block;width:1.5cqw;height:5.6cqw;background:#6d28d9;border-radius:.25cqw .25cqw 0 0;box-shadow:inset -.2cqw 0 0 rgba(0,0,0,.28)'></i><i style='display:block;width:1.95cqw;height:7cqw;background:#e9c46a;border-radius:.25cqw .25cqw 0 0;box-shadow:inset -.2cqw 0 0 rgba(0,0,0,.28)'></i><i style='display:block;width:2.4cqw;height:9.1cqw;background:#5b21b6;border-radius:.25cqw .25cqw 0 0;box-shadow:inset -.2cqw 0 0 rgba(0,0,0,.28)'></i><i style='display:block;width:2.85cqw;height:6.3cqw;background:#a78bfa;border-radius:.25cqw .25cqw 0 0;box-shadow:inset -.2cqw 0 0 rgba(0,0,0,.28)'></i><i style='display:block;width:1.5cqw;height:7.7cqw;background:#7c3aed;border-radius:.25cqw .25cqw 0 0;box-shadow:inset -.2cqw 0 0 rgba(0,0,0,.28)'></i><i style='display:block;width:1.95cqw;height:5.6cqw;background:#e9c46a;border-radius:.25cqw .25cqw 0 0;box-shadow:inset -.2cqw 0 0 rgba(0,0,0,.28)'></i><i style='display:block;width:2.4cqw;height:8.4cqw;background:#4c1d95;border-radius:.25cqw .25cqw 0 0;box-shadow:inset -.2cqw 0 0 rgba(0,0,0,.28)'></i><i style='display:block;width:2.85cqw;height:7cqw;background:#8b5cf6;border-radius:.25cqw .25cqw 0 0;box-shadow:inset -.2cqw 0 0 rgba(0,0,0,.28)'></i><i style='display:block;width:1.5cqw;height:9.1cqw;background:#6d28d9;border-radius:.25cqw .25cqw 0 0;box-shadow:inset -.2cqw 0 0 rgba(0,0,0,.28)'></i><i style='display:block;width:1.95cqw;height:6.3cqw;background:#c4b5fd;border-radius:.25cqw .25cqw 0 0;box-shadow:inset -.2cqw 0 0 rgba(0,0,0,.28)'></i></div><div style='position:absolute;left:4cqw;right:4cqw;bottom:2.6cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw;border-top:.2cqw solid color-mix(in srgb,#e9c46a 40%,transparent);padding-top:1.3cqw'><div style='min-width:0'><div style='font:800 1.25cqw/1.2 Inter,system-ui,Segoe UI,Helvetica Neue,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e9c46a;margin:0 0 .8cqw'>Think</div><div style='display:flex;flex-direction:column;gap:.5cqw;font:600 1.6cqw/1.2 Inter,system-ui,Segoe UI,Helvetica Neue,Arial,sans-serif'><a href='tlz://twilite.zone/products/twilite/project/repair-cafe-wall/root.node' style='color:#f4eefc;text-decoration:none'>Visual thinking →</a><a href='tlz://twilite.zone/products/twilite/project/night-sky/root.node' style='color:#f4eefc;text-decoration:none'>Connected knowledge →</a><a href='tlz://twilite.zone/products/twilite/project/repair-cafe-guide/root.node' style='color:#f4eefc;text-decoration:none'>Rich documents →</a></div></div><div style='min-width:0'><div style='font:800 1.25cqw/1.2 Inter,system-ui,Segoe UI,Helvetica Neue,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e9c46a;margin:0 0 .8cqw'>Run</div><div style='display:flex;flex-direction:column;gap:.5cqw;font:600 1.6cqw/1.2 Inter,system-ui,Segoe UI,Helvetica Neue,Arial,sans-serif'><a href='tlz://twilite.zone/products/twilite/project/stockroom-exercise/root.node' style='color:#f4eefc;text-decoration:none'>Operational workflows →</a><a href='tlz://twilite.zone/products/twilite/project/customer-requests/root.node' style='color:#f4eefc;text-decoration:none'>AI applications →</a><a href='tlz://twilite.zone/products/twilite/project/repair-capacity/root.node' style='color:#f4eefc;text-decoration:none'>Computational graphs →</a></div></div><div style='min-width:0'><div style='font:800 1.25cqw/1.2 Inter,system-ui,Segoe UI,Helvetica Neue,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e9c46a;margin:0 0 .8cqw'>Connect</div><div style='display:flex;flex-direction:column;gap:.5cqw;font:600 1.6cqw/1.2 Inter,system-ui,Segoe UI,Helvetica Neue,Arial,sans-serif'><a href='tlz://twilite.zone/products/twilite/project/parts-supply/root.node' style='color:#f4eefc;text-decoration:none'>Connected data →</a><a href='tlz://twilite.zone/tutorial/interface/cafe-workspace/root.node' style='color:#f4eefc;text-decoration:none'>The café workspace →</a></div></div></div></div></div>"
+        }
+      }
+    },
+    {
+      "id": "tutorial-graph-activities-collection-template",
+      "type": "import",
+      "label": "Collection Template",
+      "position": {
+        "x": 1440,
+        "y": 1060
+      },
+      "width": 280,
+      "height": 110,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 270,
+          "position": {
+            "side": "top",
+            "offset": 0.2
+          }
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 180,
+          "portId": "root"
+        }
+      ],
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "identity": {
+          "graphId": "tutorial-graph-activities"
+        },
+        "memo": "The one Bridge to the Collection Template: the Method that derives the views, and the Collection class, come through it.",
+        "bridge": {
+          "ref": "tlz://twilite.zone/library/templates/collection-template/root.node",
+          "resourceKind": "graph",
+          "scope": "focused-graph",
+          "grants": [
+            "read",
+            "create",
+            "update",
+            "execute"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tutorial-graph-activities-derive-method",
+      "type": "method",
+      "label": "Derive the collection views",
+      "position": {
+        "x": 1440,
+        "y": 640
+      },
+      "width": 360,
+      "height": 180,
+      "ports": [
+        {
+          "id": "call",
+          "key": "call",
+          "label": "Call",
+          "direction": "input",
+          "dataType": "event",
+          "angle": 180
+        },
+        {
+          "id": "result",
+          "key": "result",
+          "label": "Result",
+          "direction": "output",
+          "dataType": "value",
+          "angle": 0
+        }
+      ],
+      "handles": [
+        {
+          "id": "call",
+          "key": "call",
+          "label": "Call",
+          "direction": "input",
+          "dataType": "event",
+          "angle": 180,
+          "portId": "call"
+        },
+        {
+          "id": "result",
+          "key": "result",
+          "label": "Result",
+          "direction": "output",
+          "dataType": "value",
+          "angle": 0,
+          "portId": "result"
+        }
+      ],
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "scriptName": "Derive the collection views",
+        "parameters": [],
+        "source": "",
+        "allowMutations": true,
+        "dryRun": false,
+        "identity": {
+          "graphId": "tutorial-graph-activities"
+        },
+        "effects": [
+          {
+            "kind": "update-node",
+            "targets": [
+              "tutorial-graph-activities-detail",
+              "tutorial-graph-activities-summary",
+              "tutorial-graph-activities-glyph",
+              "tutorial-graph-activities-declaration",
+              "tutorial-graph-activities-collection"
+            ]
+          }
+        ],
+        "bridgedMethod": {
+          "bridgeNodeId": "tutorial-graph-activities-collection-template",
+          "key": "collection-template-derive-method"
+        }
+      }
+    },
+    {
+      "id": "tutorial-graph-activities-member-thinking",
+      "type": "portal",
+      "label": "01 · Visual thinking: the decision wall",
+      "position": {
+        "x": 0,
+        "y": 260
+      },
+      "width": 420,
+      "height": 240,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 210
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "portId": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 210
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          },
+          "portId": "part-of"
+        }
+      ],
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "sourceRef": "tlz://twilite.zone/products/twilite/project/repair-cafe-wall/root.node",
+        "sourceNodeId": "twilite-repair-cafe-wall-declaration",
+        "target": {
+          "ref": "tlz://twilite.zone/products/twilite/project/repair-cafe-wall/root.node",
+          "mode": "navigate",
+          "portId": "root",
+          "label": "Open Visual thinking"
+        },
+        "authority": "navigate",
+        "intent": "external",
+        "visibilityRole": "browser",
+        "identity": {
+          "graphId": "tutorial-graph-activities"
+        },
+        "security": "prompt",
+        "memo": "Follow the ideas to the options, weigh them, then choose one. Tested signed out on 30 November 2026: choose, Undo and Redo."
+      }
+    },
+    {
+      "id": "tutorial-graph-activities-member-knowledge",
+      "type": "portal",
+      "label": "02 · Connected knowledge: the night sky",
+      "position": {
+        "x": 480,
+        "y": 260
+      },
+      "width": 420,
+      "height": 240,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 210
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "portId": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 210
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          },
+          "portId": "part-of"
+        }
+      ],
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "sourceRef": "tlz://twilite.zone/products/twilite/project/night-sky/root.node",
+        "sourceNodeId": "twilite-night-sky-declaration",
+        "target": {
+          "ref": "tlz://twilite.zone/products/twilite/project/night-sky/root.node",
+          "mode": "navigate",
+          "portId": "root",
+          "label": "Open Connected knowledge"
+        },
+        "authority": "navigate",
+        "intent": "external",
+        "visibilityRole": "browser",
+        "identity": {
+          "graphId": "tutorial-graph-activities"
+        },
+        "security": "prompt",
+        "memo": "Change how well one idea is known and the guide says where to start next. Tested signed out on 30 November 2026: change a rating, Undo and Redo."
+      }
+    },
+    {
+      "id": "tutorial-graph-activities-member-documents",
+      "type": "portal",
+      "label": "03 · Rich documents: the pilot guide",
+      "position": {
+        "x": 960,
+        "y": 260
+      },
+      "width": 420,
+      "height": 240,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 210
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "portId": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 210
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          },
+          "portId": "part-of"
+        }
+      ],
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "sourceRef": "tlz://twilite.zone/products/twilite/project/repair-cafe-guide/root.node",
+        "sourceNodeId": "twilite-repair-cafe-guide",
+        "target": {
+          "ref": "tlz://twilite.zone/products/twilite/project/repair-cafe-guide/root.node",
+          "mode": "navigate",
+          "portId": "root",
+          "label": "Open Rich documents"
+        },
+        "authority": "navigate",
+        "intent": "external",
+        "visibilityRole": "browser",
+        "identity": {
+          "graphId": "tutorial-graph-activities"
+        },
+        "security": "prompt",
+        "memo": "Read an illustrated guide built from separate cards, then change one section. Tested signed out on 1 December 2026: read, edit one section, Undo and Redo. Not tested: reusing a section in another graph."
+      }
+    },
+    {
+      "id": "tutorial-graph-activities-member-workflows",
+      "type": "portal",
+      "label": "04 · Operational workflows: the stockroom",
+      "position": {
+        "x": 0,
+        "y": 560
+      },
+      "width": 420,
+      "height": 240,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 210
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "portId": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 210
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          },
+          "portId": "part-of"
+        }
+      ],
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "sourceRef": "tlz://twilite.zone/products/twilite/project/stockroom-exercise/root.node",
+        "sourceNodeId": "twilite-stockroom-exercise-root",
+        "target": {
+          "ref": "tlz://twilite.zone/products/twilite/project/stockroom-exercise/root.node",
+          "mode": "navigate",
+          "portId": "root",
+          "label": "Open Operational workflows"
+        },
+        "authority": "navigate",
+        "intent": "external",
+        "visibilityRole": "browser",
+        "identity": {
+          "graphId": "tutorial-graph-activities"
+        },
+        "security": "prompt",
+        "memo": "Give the graph to your own AI and watch it follow a question, a small workflow and an approval gate. Accepted as passing on the owner’s confirmation, 29 November 2026."
+      }
+    },
+    {
+      "id": "tutorial-graph-activities-member-ai-apps",
+      "type": "portal",
+      "label": "05 · AI applications: the request inbox",
+      "position": {
+        "x": 480,
+        "y": 560
+      },
+      "width": 420,
+      "height": 240,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 210
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "portId": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 210
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          },
+          "portId": "part-of"
+        }
+      ],
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "sourceRef": "tlz://twilite.zone/products/twilite/project/customer-requests/root.node",
+        "sourceNodeId": "twilite-customer-requests-declaration",
+        "target": {
+          "ref": "tlz://twilite.zone/products/twilite/project/customer-requests/root.node",
+          "mode": "navigate",
+          "portId": "root",
+          "label": "Open AI applications"
+        },
+        "authority": "navigate",
+        "intent": "external",
+        "visibilityRole": "browser",
+        "identity": {
+          "graphId": "tutorial-graph-activities"
+        },
+        "security": "prompt",
+        "memo": "Give the inbox to your own AI to sort, then check the result. On 1 December 2026 ChatGPT and Claude each read it, stopped for approval and returned a result card; the comparison page is linked from the inbox. Not shown: that a visitor can finish in about a minute."
+      }
+    },
+    {
+      "id": "tutorial-graph-activities-member-computation",
+      "type": "portal",
+      "label": "06 · Computational graphs: repair capacity",
+      "position": {
+        "x": 960,
+        "y": 560
+      },
+      "width": 420,
+      "height": 240,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 210
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "portId": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 210
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          },
+          "portId": "part-of"
+        }
+      ],
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "sourceRef": "tlz://twilite.zone/products/twilite/project/repair-capacity/root.node",
+        "sourceNodeId": "twilite-repair-capacity-declaration",
+        "target": {
+          "ref": "tlz://twilite.zone/products/twilite/project/repair-capacity/root.node",
+          "mode": "navigate",
+          "portId": "root",
+          "label": "Open Computational graphs"
+        },
+        "authority": "navigate",
+        "intent": "external",
+        "visibilityRole": "browser",
+        "identity": {
+          "graphId": "tutorial-graph-activities"
+        },
+        "security": "prompt",
+        "memo": "Change a number or connect another limit and a script marks what limits the bookings. Tested on the live graph, signed out, on 1 December 2026. Not shown: that a visitor can finish in about a minute."
+      }
+    },
+    {
+      "id": "tutorial-graph-activities-member-data",
+      "type": "portal",
+      "label": "07 · Connected data: waiting for parts",
+      "position": {
+        "x": 0,
+        "y": 860
+      },
+      "width": 420,
+      "height": 240,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 210
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "portId": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 210
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          },
+          "portId": "part-of"
+        }
+      ],
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "sourceRef": "tlz://twilite.zone/products/twilite/project/parts-supply/root.node",
+        "sourceNodeId": "twilite-parts-supply-declaration",
+        "target": {
+          "ref": "tlz://twilite.zone/products/twilite/project/parts-supply/root.node",
+          "mode": "navigate",
+          "portId": "root",
+          "label": "Open Connected data"
+        },
+        "authority": "navigate",
+        "intent": "external",
+        "visibilityRole": "browser",
+        "identity": {
+          "graphId": "tutorial-graph-activities"
+        },
+        "security": "prompt",
+        "memo": "Delay a supplier and see which repairs are blocked, or pick an order and see its suppliers. Tested on the live graph, signed out, on 1 December 2026. Not a database; no claims about scale."
+      }
+    },
+    {
+      "id": "tutorial-graph-activities-member-workspace",
+      "type": "portal",
+      "label": "08 · Spatial AI workspace: the café",
+      "position": {
+        "x": 480,
+        "y": 860
+      },
+      "width": 420,
+      "height": 240,
+      "ports": [
+        {
+          "id": "root",
+          "key": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 210
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        }
+      ],
+      "handles": [
+        {
+          "id": "root",
+          "key": "root",
+          "portId": "root",
+          "label": "root",
+          "direction": "bidirectional",
+          "dataType": "any",
+          "angle": 210
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          },
+          "portId": "part-of"
+        }
+      ],
+      "visible": true,
+      "showLabel": true,
+      "data": {
+        "sourceRef": "tlz://twilite.zone/tutorial/interface/cafe-workspace/root.node",
+        "sourceNodeId": "tutorial-interface-cafe-workspace-declaration",
+        "target": {
+          "ref": "tlz://twilite.zone/tutorial/interface/cafe-workspace/root.node",
+          "mode": "navigate",
+          "portId": "root",
+          "label": "Open The café workspace"
+        },
+        "authority": "navigate",
+        "intent": "external",
+        "visibilityRole": "browser",
+        "identity": {
+          "graphId": "tutorial-graph-activities"
+        },
+        "security": "prompt",
+        "memo": "Open several demos side by side, and use the pilot task board, where an AI may change only a task’s status. Tested on 1 December 2026, including a real AI status change through the hosted connection. Not shown: that a visitor can finish in about a minute."
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "tutorial-graph-activities-landing-edge",
+      "type": "ground",
+      "source": "tutorial-graph-activities-declaration",
+      "target": "tutorial-graph-activities-landing",
+      "sourcePort": "ground",
+      "targetPort": "root",
+      "label": "",
+      "style": {},
+      "data": {
+        "presentation": {
+          "layer": "contract"
+        }
+      }
+    },
+    {
+      "id": "assemble-updates-summary",
+      "type": "derived-view",
+      "source": "tutorial-graph-activities-derive-method",
+      "target": "tutorial-graph-activities-summary",
+      "sourcePort": "result",
+      "targetPort": "root",
+      "label": "derives",
+      "style": {
+        "route": "curved"
+      },
+      "data": {}
+    },
+    {
+      "id": "assemble-updates-detail",
+      "type": "derived-view",
+      "source": "tutorial-graph-activities-derive-method",
+      "target": "tutorial-graph-activities-detail",
+      "sourcePort": "result",
+      "targetPort": "root",
+      "label": "derives",
+      "style": {
+        "route": "curved"
+      },
+      "data": {}
+    },
+    {
+      "id": "tutorial-graph-activities-surface",
+      "type": "surface",
+      "source": "tutorial-graph-activities-declaration",
+      "target": "tutorial-graph-activities-detail",
+      "sourcePort": "surfaces",
+      "targetPort": "root",
+      "label": "",
+      "style": {},
+      "data": {
+        "surfaceId": "web"
+      }
+    },
+    {
+      "id": "tutorial-graph-activities-detail-summary",
+      "type": "next-face",
+      "source": "tutorial-graph-activities-detail",
+      "target": "tutorial-graph-activities-summary",
+      "sourcePort": "sequence-out",
+      "targetPort": "sequence-in",
+      "label": "",
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "graph-changed-invokes-assemble",
+      "type": "invokes",
+      "source": "tutorial-graph-activities-declaration",
+      "target": "tutorial-graph-activities-derive-method",
+      "sourcePort": "event:graph.changed",
+      "targetPort": "invokes",
+      "label": "invokes",
+      "style": {
+        "route": "curved"
+      },
+      "data": {
+        "classRef": "tlz://twilite.zone/library/edges/invokes/root.node"
+      }
+    },
+    {
+      "id": "tutorial-graph-activities-derive-updates-glyph",
+      "type": "derived-view",
+      "source": "tutorial-graph-activities-derive-method",
+      "target": "tutorial-graph-activities-glyph",
+      "sourcePort": "result",
+      "targetPort": "root",
+      "label": "derives",
+      "style": {
+        "route": "curved"
+      },
+      "data": {}
+    },
+    {
+      "id": "tutorial-graph-activities-summary-to-glyph",
+      "type": "next-face",
+      "source": "tutorial-graph-activities-summary",
+      "target": "tutorial-graph-activities-glyph",
+      "sourcePort": "sequence-out",
+      "targetPort": "root",
+      "label": "",
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "tutorial-graph-activities-edge-environment",
+      "type": "environment",
+      "source": "tutorial-graph-activities-declaration",
+      "target": "tutorial-graph-activities-environment",
+      "sourcePort": "environment",
+      "targetPort": "root",
+      "label": "",
+      "style": {
+        "route": "curved"
+      },
+      "data": {
+        "classRef": "tlz://twilite.zone/library/edges/environment/root.node"
+      }
+    },
+    {
+      "id": "tutorial-graph-activities-contains-thinking",
+      "type": "contains",
+      "source": "tutorial-graph-activities-collection",
+      "target": "tutorial-graph-activities-member-thinking",
+      "sourcePort": "members",
+      "targetPort": "part-of",
+      "label": "",
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "tutorial-graph-activities-contains-knowledge",
+      "type": "contains",
+      "source": "tutorial-graph-activities-collection",
+      "target": "tutorial-graph-activities-member-knowledge",
+      "sourcePort": "members",
+      "targetPort": "part-of",
+      "label": "",
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "tutorial-graph-activities-contains-documents",
+      "type": "contains",
+      "source": "tutorial-graph-activities-collection",
+      "target": "tutorial-graph-activities-member-documents",
+      "sourcePort": "members",
+      "targetPort": "part-of",
+      "label": "",
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "tutorial-graph-activities-contains-workflows",
+      "type": "contains",
+      "source": "tutorial-graph-activities-collection",
+      "target": "tutorial-graph-activities-member-workflows",
+      "sourcePort": "members",
+      "targetPort": "part-of",
+      "label": "",
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "tutorial-graph-activities-contains-ai-apps",
+      "type": "contains",
+      "source": "tutorial-graph-activities-collection",
+      "target": "tutorial-graph-activities-member-ai-apps",
+      "sourcePort": "members",
+      "targetPort": "part-of",
+      "label": "",
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "tutorial-graph-activities-contains-computation",
+      "type": "contains",
+      "source": "tutorial-graph-activities-collection",
+      "target": "tutorial-graph-activities-member-computation",
+      "sourcePort": "members",
+      "targetPort": "part-of",
+      "label": "",
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "tutorial-graph-activities-contains-data",
+      "type": "contains",
+      "source": "tutorial-graph-activities-collection",
+      "target": "tutorial-graph-activities-member-data",
+      "sourcePort": "members",
+      "targetPort": "part-of",
+      "label": "",
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "tutorial-graph-activities-contains-workspace",
+      "type": "contains",
+      "source": "tutorial-graph-activities-collection",
+      "target": "tutorial-graph-activities-member-workspace",
+      "sourcePort": "members",
+      "targetPort": "part-of",
+      "label": "",
+      "style": {},
+      "data": {}
+    }
+  ],
+  "settings": {
+    "theme": null,
+    "backgroundImage": null,
+    "defaultNodeColor": "#1976d2",
+    "defaultEdgeColor": "",
+    "snapToGrid": false,
+    "gridSize": 20,
+    "edgeRouting": "auto",
+    "layout": {
+      "mode": "manual",
+      "defaultLayout": "layered",
+      "direction": "DOWN",
+      "edgeLaneGapPx": 10,
+      "serpentine": {
+        "maxPerRow": 6
+      },
+      "cycleFallback": {
+        "enabled": true
+      },
+      "elk": {
+        "algorithm": "fixed",
+        "edgeRouting": "ORTHOGONAL",
+        "portConstraints": "FIXED_SIDE",
+        "nodeSpacing": 120,
+        "layeredEdgeSpacing": 80
+      }
+    },
+    "github": {
+      "repo": "twilite-zone/public",
+      "path": "tutorial/graph-activities/root.node",
+      "branch": "main",
+      "autoCreateRepo": true,
+      "repoVisibility": "private",
+      "seedOnCommit": false,
+      "enableGithubPages": false,
+      "installationId": ""
+    }
+  },
+  "scripts": []
+}
