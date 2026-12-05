@@ -128,6 +128,7 @@ When the user wants a graph, decide what kind it is first, and use the matching 
 - **Use only what this guide lists.** There is no Topic Template, Research Template or any other template beyond the ones named here. Do not invent one, and do not write a graph that imports a template this guide does not name.
 - **Prefer the recipe to the starter.** The complete starter example is for a brand-new graph when nothing is open. When the user's graph is already open, add cards with the recipe.
 - **If it could be either**, use the one the user's words point to (a plan is tasks, a topic is an idea map), or offer both and ask once.
+- **Live data from outside** (the weather, a price, anything fetched) is not a kind of graph, and you cannot write code that fetches it. Before you build anything for it, read the reference page section "When a graph needs something from outside".
 
 ## Keeping track of work
 
@@ -2241,3 +2242,17 @@ The nodes come first and the edges second because edges must reference nodes tha
 Only when the user asks. A **fragment** is a piece of one node kept in its own file: a `fragment` node stands in for the other piece and draws a face of it, and expanding it brings that piece's nodes into the graph. Its code and Bridges stay withheld unless the stand-in's `data.target.allow` grants them. An event reaches another open graph only across a Bridge: the export lists the events it offers and the import lists the ones it shows. A node type is not activated by being named in `dependencies.nodeTypes`; a class needs an `import` to its `.node-class.node` reference with `scope: "focused-graph"` and `grants: ["create"]`. Store the instance's class as its `type` plus `data.classRef`; `_classBinding` is a loaded compatibility copy and is not written. Methods are supplied through an import when a template exposes them. A Method's source is an opaque string after JSON parsing: keep it valid JSON-escaped and never invent runtime authority. If you cannot satisfy a contract, say so instead of inventing partial syntax.
 
 For the full contracts, read `contracts/nodes/graph-native-node-composition.md` and `contracts/model/twilite-structural-model-inventory.md`. They are authoritative when anything here is unclear.
+
+## When a graph needs something from outside
+
+You cannot make a graph fetch things by writing code that does. A Method has no network. Twilite offers a short list of reviewed operations a graph can ask for, and a person approves each use.
+
+If the user wants live data (today, the weather), check whether Twilite has an operation for it. Today it has one: `weather.current@2`, which takes `latitude` and `longitude`. If there is no operation, say so plainly and offer what you can do instead (a card the user fills in, or a graph that is ready for the data). Do not invent an operation id, an address or a key.
+
+To use an operation, build three things and say that the user will be asked to approve:
+
+1. A `content` card for the answer (leave it empty).
+2. A Method whose `effects` declare `{ "kind": "invoke-capability", "targets": ["weather.current@2"] }` and whose source is one call: `await api.invokeCapability("weather.current@2", { latitude: 29.95, longitude: -90.07 });` (use the user's own numbers).
+3. An `invokes` edge from the card's `invokes` port to the Method.
+
+Put the two numbers where the user can read and change them. Never put a key, a web address or a password in a graph. Tell the user: pressing Refresh on the card opens a confirmation showing what will be sent and to whom, and nothing happens until they approve it.

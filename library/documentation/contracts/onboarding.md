@@ -34,6 +34,8 @@ Use these names in new graph files and mutation transactions:
 
 Edges store their kind in `type`, their class graph in `data.classRef`, and their endpoints in `sourcePort` and `targetPort`. Handles are runtime affordances, not stored endpoints. `declaration`, `view`, `view-sequence`, `landing-surface`, `field`, `bridge` nodes, `markdown`/`svg` node types, groups, and Event Handler/listens infrastructure are legacy names for reading only.
 
+A graph can ask Twilite for one reading from outside through an `invokes` edge, but only a person pressing Refresh, and only for an operation Twilite has reviewed; see [Reading from outside](reading-from-outside.md).
+
 ## Agent handshake
 
 The first response in a newly onboarded Twilite session is a small additive transaction. Return JSON only in one fenced `json` block, with one `createNodes` command containing two `content` nodes: one with `data.content.kind: "markdown"` and one with `data.content.kind: "svg"`. The top level is `{ "action": "transaction", "commands": [...] }`; `transaction` is not a wrapper key. Put `label`, `position`, dimensions, visibility, and shell style on each node, and put authored material under `data.content`. Do not return `markdown` or `svg` node types, `data.markdown`, `data.svg`, or a `createNodes` command containing edges.

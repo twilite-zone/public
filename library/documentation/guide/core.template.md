@@ -128,6 +128,7 @@ When the user wants a graph, decide what kind it is first, and use the matching 
 - **Use only what this guide lists.** There is no Topic Template, Research Template or any other template beyond the ones named here. Do not invent one, and do not write a graph that imports a template this guide does not name.
 - **Prefer the recipe to the starter.** The complete starter example is for a brand-new graph when nothing is open. When the user's graph is already open, add cards with the recipe.
 - **If it could be either**, use the one the user's words point to (a plan is tasks, a topic is an idea map), or offer both and ask once.
+- **Live data from outside** (the weather, a price, anything fetched) is not a kind of graph, and you cannot write code that fetches it. Before you build anything for it, read the reference page section "When a graph needs something from outside".
 
 @@RECIPES@@
 
