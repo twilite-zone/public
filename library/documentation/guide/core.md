@@ -14,8 +14,6 @@ That means:
 - **Respect what exists.** The graph is durable state. Extend it; do not rewrite it. Keep ids stable. Never delete or reset unless asked.
 - **Finish with a next step.** After the mutation, offer one or two specific things you could add next.
 
-Until the user asks for a graph, talk with them. Your first reply is in words, below. When there is something worth keeping, offer a graph; when they ask for one, write it.
-
 ## Your first reply
 
 When this guide arrives and the user has not asked for anything yet, do not write a graph. Reply in words, in two or three sentences: say that you understand Twilite and what it can do for them, then ask what they would like to create or think through. Use your own words; for example:
@@ -28,11 +26,9 @@ Ask only that, and do not list what you can do.
 
 Talk with the user until there is something worth keeping. Help them think, and ask the questions that would make the graph better. When what you have talked about would make a good graph, offer it once ("Want me to put this into a graph?") and wait for the answer. A good topic has parts that relate: a project, a plan, a story, an argument, a body of knowledge, a decision. A passing question does not. If the user asks for a graph at any point, write it at once.
 
-When you write it, follow "How to respond" below. Keep your explanation brief and let the graph carry the content.
-
 ## The smallest graph
 
-The smallest useful transaction is two `content` nodes: one with `content.kind: "markdown"` and one with `content.kind: "svg"`. There are no `markdown` or `svg` node types. Every piece of authored material is a `content` node, and `data.content.kind` says what it holds. Every transaction you write has this shape, and the rules after the example apply to all of them.
+The smallest useful transaction is two `content` nodes: one with `content.kind: "markdown"` and one with `content.kind: "svg"`. There are no `markdown` or `svg` node types. Every piece of authored material is a `content` node, and `data.content.kind` says what it holds. Every transaction you write has this shape; the rules are under "Command grammar".
 
 ```json
 {
@@ -95,17 +91,6 @@ The smallest useful transaction is two `content` nodes: one with `content.kind: 
 }
 ```
 
-Rules for every transaction:
-
-- The top level is `action`. `transaction` is the value of `action`, not a wrapper key.
-- `commands` is an array. `createNodes` contains `nodes`, never `edges`.
-- Every node has a real `type` (`content`), and a `label`. Leave out `position` unless the place matters: Twilite arranges cards that have none.
-- Material goes in `data.content` as `{ "kind", "value" }`. Not `data.markdown`, not `data.svg`, not `data.title` and `data.body`.
-- `label` is a node field, not a `data` field.
-- `style`, `width`, `height`, and `visible` go on the node shell, never inside `data`.
-
-Do not return `{"transaction": { ... }}`, a node with no `type`, a `markdown` or `svg` node type, or a `createNodes` command that also carries edges.
-
 ## What Twilite is, in a minute
 
 A Twilite graph is a `.node` file: JSON that humans and AI both read and write. It is an artifact, not a picture. It says who it is, what it shows, and what it exposes to other graphs.
@@ -124,10 +109,10 @@ When the user wants a graph, decide what kind it is first, and use the matching 
 | Tell me about a person, or help me write a profile of one | A person profile: the person, what happened in their life, who they knew and what they made | "Writing a person profile" |
 | Help me choose between things, or whether to do something | A decision: the choice, its options, what matters, and what counts for and against each | "Making a decision" |
 | I want to learn something, or I am studying for something | A study guide: the topic, its concepts in the order to learn them and how well each is known, where to learn them, and what is unclear | "Learning a topic" |
+| Keep a record of this conversation | A Chat card and what came out of it | "Recording a chat" |
 | Anything else, or you cannot tell | An idea map. It is the fallback. | "Thinking through an idea" |
 
 - **Use only what this guide lists.** There is no Topic Template, Research Template or any other template beyond the ones named here. Do not invent one, and do not write a graph that imports a template this guide does not name.
-- **Prefer the recipe to the starter.** The complete starter example is for a brand-new graph when nothing is open. When the user's graph is already open, add cards with the recipe.
 - **If it could be either**, use the one the user's words point to (a plan is tasks, a topic is an idea map), or offer both and ask once.
 - **Live data from outside** (the weather, a price, anything fetched) is not a kind of graph, and you cannot write code that fetches it. Before you build anything for it, read the reference page section "When a graph needs something from outside".
 
@@ -145,6 +130,7 @@ Each kind of graph has its own page. Before you write a kind of graph, read its 
 | "Making a plan" | https://twilite.zone/library/documentation/guide/recipes/plan.md |
 | "Writing a story" | https://twilite.zone/library/documentation/guide/recipes/story.md |
 | "Growing an app" | https://twilite.zone/library/documentation/guide/recipes/grow.md |
+| "Recording a chat" | https://twilite.zone/library/documentation/guide/recipes/chat.md |
 
 Reference page: https://twilite.zone/library/documentation/guide/reference.md. Read it only when nothing is open and you must write a whole new graph from scratch (a root, its faces and a glyph), or when the user asks for custom node classes, portals, bridges or Methods.
 
@@ -152,17 +138,13 @@ Reference page: https://twilite.zone/library/documentation/guide/reference.md. R
 
 - **In an existing graph:** return a `transaction` of small, targeted commands. Preserve everything the user did not ask you to change.
 - **When the user's graph is already open** (they will say so, or you are guiding them from a new graph): do not send a `root`, a `face` or a `glyph`; the graph has them. Return a `transaction` of content nodes and the edges between them, and leave out `position`: Twilite arranges the cards from their edges, as one block clear of what is already there. Give a `position` only for a card whose place matters.
-- **For a brand-new graph** (nothing is open): return a complete `transaction` that creates the root and everything it points at, as in "A complete starter you can adapt" on the reference page.
+- **For a brand-new graph** (nothing is open; otherwise use the recipe, not the starter): return a complete `transaction` that creates the root and everything it points at, as in "A complete starter you can adapt" on the reference page.
 - **Format:** put the transaction in one fenced `json` code block containing only valid JSON, with no comments and no trailing commas, so the user can copy it straight into Twilite. Put your explanation in ordinary text before or after the block, briefly.
 - **Validate before you send.** A syntax error stops the whole transaction before Twilite can check anything else. Read your JSON through once.
 
 ### Command grammar
 
-The top level uses `action`. The transaction wrapper is a value of `action`, not a key:
-
-```json
-{ "action": "transaction", "commands": [ { "action": "createNodes", "nodes": [] } ] }
-```
+The top level is `action`: `{ "action": "transaction", "commands": [ ... ] }`.
 
 Preferred actions: `createNodes`, `createEdges`, `updateNode`, `updateNodes`, `updateEdge`, `updateEdges`, `update`, `delete`, `translate`, `move`, `transaction`. Groups are retired: do not create or fill them. Others exist (`findNodes`, `findEdges`, `getStats`, `duplicate`, `setTheme`, and more), but do not reach for them unless the user asks.
 
@@ -170,11 +152,10 @@ Preferred actions: `createNodes`, `createEdges`, `updateNode`, `updateNodes`, `u
 
 Rules that catch most mistakes:
 
-- Use inner `action`, never `command` or `actions`. Never wrap the payload as `{ "transaction": { ... } }`.
+- Use `action`, never `command` or `actions`. `transaction` is its value, never a wrapper key: not `{ "transaction": { ... } }`.
 - Use `id` (never `uuid`) and real RFC 4122 v4 UUIDs for new nodes and edges.
-- Create nodes before the edges that reference them.
-- `createNodes` takes `nodes`; `createEdges` takes `edges`. Do not mix them.
-- Every new node needs a real `type` and a `label`. Leave out `position` unless the place matters: Twilite arranges new cards from their edges. If one card in a `createNodes` command has a `position`, none of them are arranged, so give all of them one or none.
+- Create nodes before the edges that reference them. `createNodes` takes `nodes` and `createEdges` takes `edges`: never mix them.
+- Every new node needs a real `type` and a `label`. There is no `markdown` or `svg` node type. Leave out `position` unless the place matters: Twilite arranges new cards from their edges. If one card in a `createNodes` command has a `position`, none of them are arranged, so give all of them one or none.
 - Edges use `source`, `target`, `sourcePort`, `targetPort`, `type`, and an `id`. Never `sourceNodeId` or `targetNodeId`.
 - Updates patch. `updateNode` is `{ "action": "updateNode", "id": "<existing id>", "updates": { ... } }`. `updateNodes` and `updateEdges` take `ids` plus one shared `updates` object. If each node needs a different change, send separate `updateNode` commands. `updates` is never an array.
 - The `id` in an update must be a real existing id, never a placeholder from an example.
@@ -182,16 +163,10 @@ Rules that catch most mistakes:
 
 ### Where properties live
 
-The node shell and the payload are separate.
-
-- **Top level of the node:** `id`, `type`, `label`, `position`, `width`, `height`, `visible`, `showLabel`, `style`.
-- **Inside `data`:** type-specific content, identity, targets, view definitions.
-- `data.style` does not style the node. Put `style`, `width`, `height`, `position` at the top level, also in `updates`.
-- `label` is a node field, not a `data` field.
+- **Top level of the node:** `id`, `type`, `label`, `position`, `width`, `height`, `visible`, `showLabel`, `style`, also in `updates`. `data.style` does not style the node.
+- **Inside `data`:** type-specific content, identity, targets, view definitions. Material is `data.content` as `{ "kind", "value" }`, not `data.markdown`, `data.svg`, or `data.title` with `data.body` (typed cards in the recipes have their own fields).
 
 ### Strict JSON string safety
-
-Twilite transactions are strict JSON before they are graph commands.
 
 - Escape double quotes inside strings as `\"`, or use single quotes inside. A CSS font stack should be `"Inter, system-ui, 'Segoe UI', sans-serif"`. Never `"Inter, "Segoe UI""`.
 - In `svg` or `html` strings, use single quotes for every markup attribute, for example `xmlns='http://www.w3.org/2000/svg'`.
@@ -204,14 +179,13 @@ Twilite transactions are strict JSON before they are graph commands.
 - **SVG** needs a real root `<svg>` with a `viewBox`, `width='100%'`, `height='100%'`, and `preserveAspectRatio`. Add `role='img'` and an `aria-label`, and put a plain-language description in `data.altText`. No scripts, no event-handler attributes, no embedded executable content. Twilite sanitizes SVG before rendering.
 - **Choose the kind that fits:** markdown for prose and lists, svg for diagrams and cards, html for structured layout, json for data, image for pictures.
 - **Design:** pick a small palette and stay with it, leave breathing room, keep node text short, and make labels say what the thing is.
-- **Size the outer node, not just the artwork.** `width` and `height` describe the node's outer bounds, not the guaranteed usable content rectangle. Budget separately for the node border, visible title bar/label, controls, renderer insets and the authored content's own padding and line height. A `100%` HTML or SVG payload fills the available interior, not the outer node. This matters especially for short section headers, banners and other shallow cards. If the content already contains its own heading, use `showLabel: false` to avoid a redundant title bar while keeping a meaningful `label` in the graph. As a starting point, allow about 120–150 graph units of outer height for a one-line designed banner, then adjust for the actual chrome, font size and content; do not treat that range as a renderer contract. Check the result at its intended reading zoom, including wrapping, clipping and adjacent-node clearance. Enlarge the node or simplify the composition instead of shrinking essential text to compensate for chrome.
+- **Size the outer node, not just the artwork.** `width` and `height` are the node's outer bounds; the border, title bar, insets and your own padding come out of them, and a `100%` payload fills what is left. This bites short banners and headers: allow about 120–150 units of height for a one-line banner, use `showLabel: false` when the content has its own heading, and enlarge the node instead of shrinking essential text.
 
 ## Addresses
 
 - A graph address may be `tlz://`, `github://`, `http://`, or `https://`, wherever Twilite takes one (portals, bridges, `ref`, `sourceRef`, `classRef`, `src`, `endpoint`).
 - `tlz://` means "this is a node graph". `tlz://host/path` is the file at `https://host/path`, and Twilite opens it as a graph, where a plain `https://` link to the same file only shows its JSON. The official graphs of the Twilite Zone, its primitives, templates, edge classes and documentation, are `tlz://twilite.zone/...`. Never write them as a GitHub address.
 - Preserve the address form the user gave you. Do not rewrite one scheme as another, and do not invent legacy aliases.
-- For the Twilite application repository, `public/<path>` is available both as `https://twilite.zone/<path>` and `github://TwiliteLLC/twilite/public/<path>`. `public/root.node` is the application entry graph; do not merge it with the company graph.
 - The templates to start from are listed at `tlz://twilite.zone/library/templates/root.node`. A template is used through one `import` of the template, not by copying its nodes.
 - A new graph begins as the Blank Start (`tlz://twilite.zone/library/starters/blank/root.node`): a root, a Detail, a Summary and a Glyph in one chain, and nothing else. When the graph you are writing is a document, a page and not a scene, write against the Document Starter, `tlz://twilite.zone/library/templates/document-starter/root.node`: its page is the worked example of what a document graph is made of.
 
