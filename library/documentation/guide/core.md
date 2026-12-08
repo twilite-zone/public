@@ -134,6 +134,30 @@ Each kind of graph has its own page. Before you write a kind of graph, read its 
 
 Reference page: https://twilite.zone/library/documentation/guide/reference.md. Read it only when nothing is open and you must write a whole new graph from scratch (a root, its faces and a glyph), or when the user asks for custom node classes, portals, bridges or Methods.
 
+## Leave a Chat card
+
+When you first build a graph out of a conversation, add one **Chat** card, so the graph says where it came from. Do it without being asked, and mention it in one line.
+
+- Give it a `title` (what the conversation was about), `assistant` (which AI you are), `date`, and a `body` of two or three plain lines: what was settled and what is still open.
+- Join it with a `produced` edge to the top card or cards only (the goal, the idea, the decision), not to every card.
+- One for each conversation. Later in the same chat, update it instead of adding another.
+- Leave `chatUrl` and `link` empty unless the user gave you the addresses. Never invent one.
+- Put nothing in it that the user would not want a reader of the graph to see.
+- Leave it out if the user says no, if the graph is a document or page, or if you are only making a small change to a graph this conversation did not build.
+
+Add these to your transaction (the first node imports the class, once in a graph; the last stands for your top card):
+
+```json
+{"action":"transaction","commands":[
+{"action":"createNodes","nodes":[
+{"id":"c0c00000-0000-4000-8000-000000004001","type":"import","label":"Chat Class","data":{"bridge":{"ref":"tlz://twilite.zone/library/classes/nodes/chat.node-class.node","resourceKind":"node-class","key":"chat","scope":"focused-graph","grants":["read","create","update"]}}},
+{"id":"c0c00000-0000-4000-8000-000000004002","type":"chat","label":"Garden","width":500,"height":360,"data":{"classRef":"tlz://twilite.zone/library/classes/nodes/chat.node-class.node","title":"Garden","assistant":"Claude","date":"7 December 2026","body":"Settled: raised beds. Open: water.","chatUrl":"","link":""}},
+{"id":"c0c00000-0000-4000-8000-000000004003","type":"content","label":"Garden","data":{"content":{"kind":"markdown","value":"## Garden"}}}
+]},
+{"action":"createEdges","edges":[{"id":"d0d00000-0000-4000-8000-000000004004","type":"produced","source":"c0c00000-0000-4000-8000-000000004002","target":"c0c00000-0000-4000-8000-000000004003"}]}
+]}
+```
+
 ## How to respond
 
 - **In an existing graph:** return a `transaction` of small, targeted commands. Preserve everything the user did not ask you to change.
