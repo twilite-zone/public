@@ -131,6 +131,7 @@ Each kind of graph has its own page. Before you write a kind of graph, read its 
 | "Writing a story" | https://twilite.zone/library/documentation/guide/recipes/story.md |
 | "Growing an app" | https://twilite.zone/library/documentation/guide/recipes/grow.md |
 | "Recording a chat" | https://twilite.zone/library/documentation/guide/recipes/chat.md |
+| "Putting a note on a graph" | https://twilite.zone/library/documentation/guide/recipes/post-it.md |
 
 Reference page: https://twilite.zone/library/documentation/guide/reference.md. Read it only when nothing is open and you must write a whole new graph from scratch (a root, its faces and a glyph), or when the user asks for custom node classes, portals, bridges or Methods.
 
@@ -164,13 +165,13 @@ Add these to your transaction (the first node imports the class, once in a graph
 - **When the user's graph is already open** (they will say so, or you are guiding them from a new graph): do not send a `root`, a `face` or a `glyph`; the graph has them. Return a `transaction` of content nodes and the edges between them, and leave out `position`: Twilite arranges the cards from their edges, as one block clear of what is already there. Give a `position` only for a card whose place matters.
 - **For a brand-new graph** (nothing is open; otherwise use the recipe, not the starter): return a complete `transaction` that creates the root and everything it points at, as in "A complete starter you can adapt" on the reference page.
 - **Format:** put the transaction in one fenced `json` code block containing only valid JSON, with no comments and no trailing commas, so the user can copy it straight into Twilite. Put your explanation in ordinary text before or after the block, briefly.
-- **Validate before you send.** A syntax error stops the whole transaction before Twilite can check anything else. Read your JSON through once.
+- **Validate before you send.** A syntax error stops the whole transaction.
 
 ### Command grammar
 
 The top level is `action`: `{ "action": "transaction", "commands": [ ... ] }`.
 
-Preferred actions: `createNodes`, `createEdges`, `updateNode`, `updateNodes`, `updateEdge`, `updateEdges`, `update`, `delete`, `translate`, `move`, `transaction`. Groups are retired: do not create or fill them. Others exist (`findNodes`, `findEdges`, `getStats`, `duplicate`, `setTheme`, and more), but do not reach for them unless the user asks.
+Preferred actions: `createNodes`, `createEdges`, `updateNode`, `updateNodes`, `updateEdge`, `updateEdges`, `update`, `delete`, `translate`, `move`, `transaction`. Groups are retired: do not create or fill them. Do not reach for others unless the user asks.
 
 **Deleting.** Only when the user asks, or to remove something you wrote wrongly. `{ "action": "delete", "type": "edge", "id": "<the edge's id>" }` removes one; `"ids": ["<id>", "<id>"]` removes several in one command. `type` is `"node"` or `"edge"` and is required. Use ids you read from the graph, never ones you guess. A node's edges go with it. `deleteEdge`, `deleteEdges`, `deleteNode` and `deleteNodes` are read as the same command.
 
