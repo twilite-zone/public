@@ -237,113 +237,8 @@
       ]
     },
     {
-      "id": "beta-readiness-legend",
-      "type": "legend",
-      "label": "Legend",
-      "position": {
-        "x": -2050,
-        "y": -620
-      },
-      "width": 320,
-      "height": 180,
-      "visible": true,
-      "showLabel": true,
-      "data": {},
-      "ports": [
-        {
-          "id": "root",
-          "label": "root",
-          "direction": "bidirectional",
-          "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
-        }
-      ],
-      "inputs": [
-        {
-          "key": "root",
-          "label": "root",
-          "type": "any"
-        },
-        {
-          "key": "top",
-          "label": "top",
-          "type": "value"
-        },
-        {
-          "key": "right",
-          "label": "right",
-          "type": "value"
-        },
-        {
-          "key": "bottom",
-          "label": "bottom",
-          "type": "value"
-        },
-        {
-          "key": "left",
-          "label": "left",
-          "type": "value"
-        }
-      ],
-      "outputs": [
-        {
-          "key": "root",
-          "label": "root",
-          "type": "any"
-        },
-        {
-          "key": "top",
-          "label": "top",
-          "type": "value"
-        },
-        {
-          "key": "right",
-          "label": "right",
-          "type": "value"
-        },
-        {
-          "key": "bottom",
-          "label": "bottom",
-          "type": "value"
-        },
-        {
-          "key": "left",
-          "label": "left",
-          "type": "value"
-        }
-      ]
-    },
-    {
       "id": "beta-readiness-overview",
-      "type": "section",
+      "type": "content",
       "label": "Overview",
       "position": {
         "x": -260,
@@ -354,12 +249,14 @@
       "visible": true,
       "showLabel": true,
       "data": {
-        "title": "Beta readiness focus",
-        "summary": "Bring Twilite to a beta-quality release by closing the remaining product, security, reliability, and usability gaps. This graph tracks the minimum release work, not every future improvement.",
-        "level": "h2",
-        "anchor": "beta-readiness",
-        "status": "active",
-        "classRef": "github://twilite-zone/public/library/classes/nodes/document-publishing/section.node-class.node"
+        "content": {
+          "kind": "markdown",
+          "value": "## Beta readiness focus\n\nBring Twilite to a beta-quality release by closing the remaining product, security, reliability, and usability gaps. This graph tracks the minimum release work, not every future improvement."
+        },
+        "identity": {
+          "graphId": "beta-readiness-task",
+          "nodeId": "beta-readiness-overview"
+        }
       },
       "ports": [
         {
@@ -477,43 +374,205 @@
           "Layout is stable on real task graphs",
           "Onboarding gets new users to a useful graph quickly"
         ],
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/goal.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/goal.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -593,7 +652,7 @@
           "beta-readiness-task-layout",
           "beta-readiness-task-persistence"
         ],
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/constraint.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/constraint.node-class.node"
       },
       "ports": [
         {
@@ -705,43 +764,106 @@
         "owner": "Michael",
         "decidedAt": "2026-03-16",
         "supersededBy": "",
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/decision.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/decision.node-class.node"
       },
       "ports": [
         {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "resolves",
+          "key": "resolves",
+          "label": "resolves",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "resolves"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "resolves"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
+          "angle": 250
         },
         {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
+          "id": "affects",
+          "key": "resolves",
+          "label": "affects",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "resolves"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "resolves"
+            ],
+            "repeatable": true
+          }
         },
         {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "id": "raises",
+          "key": "resolves",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "resolves"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "resolves"
+            ],
+            "repeatable": true
+          }
         }
       ],
       "inputs": [
@@ -817,43 +939,88 @@
         "owner": "Michael",
         "resolutionPath": "Use the handshake-graph onboarding flow: copy bootstrap instructions from the landing surface, paste them into the LLM, then paste the returned additive transaction/handshake graph back into Twilite so the conversation proceeds from a real graph artifact.",
         "prominence": "high",
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/open-question.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/open-question.node-class.node"
       },
       "ports": [
         {
+          "id": "resolved-by",
+          "key": "resolved-by",
+          "label": "resolved-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "resolves"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "resolves"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "raised-by",
+          "key": "raised-by",
+          "label": "raised-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 300,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -935,43 +1102,205 @@
           "Failure states are clear",
           "Expired user sessions recover cleanly or fail clearly after long-tail testing"
         ],
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -1052,43 +1381,205 @@
           "Messages identify the source clearly",
           "Runtime, class, and validation failures share one surface"
         ],
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -1160,52 +1651,211 @@
       "showLabel": true,
       "data": {
         "memo": "Source-backed task view for the dedicated layout stability plan.",
-        "sourceRef": "github://twilite-zone/public/tasks/layout-stability/root.node",
-        "sourceNodeId": "layout-stability-summary-task",
-        "sourcePayload": "node.web.detail",
         "title": "Layout Stability",
-        "body": "Source-backed task view.",
+        "body": "Done. The dedicated plan is its own graph: tasks/layout-stability.",
         "priority": "high",
         "status": "done",
         "owner": "",
         "estimateHours": "",
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -1286,43 +1936,205 @@
           "Pointer feedback matches the actual interaction state",
           "Normal hover, drag, and edit flows no longer flicker"
         ],
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -1408,43 +2220,205 @@
           "Align to Grid is live and grouped with selection layout actions",
           "The radial menu now behaves more like a shortcut surface than a second editor authority"
         ],
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -1526,43 +2500,205 @@
           "The first useful action is obvious"
         ],
         "resolutionPath": "Implemented a graph-native bootstrap/handshake flow with a dynamic-view-based bootstrap node, clipboard copy, paste/import, visible state changes, and a real first-step conversation path.",
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -1647,43 +2783,205 @@
           "Stripe checkout now completes end to end",
           "The remaining work is lifecycle polish and supportability"
         ],
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -1765,43 +3063,205 @@
           "The 14-day trial is proven before it is advertised",
           "The first customer acquisition campaign is active and measured"
         ],
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -1890,43 +3350,205 @@
           "Theme-node-based graph theming now gives typography a real graph-owned authority path"
         ],
         "countAsTask": false,
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -2012,43 +3634,205 @@
           "Dynamic views can host a richer sanctioned editor block where needed",
           "The broader class-system cleanup still needs to spread that rigor across more classes and tooling"
         ],
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -2131,43 +3915,205 @@
           "Beta users can avoid accidental data loss"
         ],
         "resolutionPath": "Added an explicit Save As / Re-root path in the toolbar so save-to-current-root and choose-a-new-root are distinct, while preserving the existing GitHub/local destination flow.",
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -2241,7 +4187,7 @@
         "memo": "Reference planning-node language used to model beta readiness.",
         "intent": "external",
         "bridge": {
-          "ref": "github://twilite-zone/public/library/classes/nodes/task-planning/root.node",
+          "ref": "tlz://twilite.zone/library/classes/nodes/task-planning/root.node",
           "resourceKind": "graph",
           "label": "Open",
           "scope": "external",
@@ -2345,7 +4291,7 @@
     },
     {
       "id": "beta-readiness-port-onboarding",
-      "type": "task-summary",
+      "type": "portal",
       "label": "Beta Onboarding Path",
       "position": {
         "x": 720,
@@ -2356,13 +4302,25 @@
       "visible": true,
       "showLabel": false,
       "data": {
-        "memo": "Handshake-graph onboarding path for getting from curiosity to shared graph context quickly.",
-        "intent": "external",
-        "sourceRef": "github://twilite-zone/public/tasks/beta-readiness/beta-onboarding-path/root.node",
+        "identity": {
+          "graphId": "beta-readiness-task",
+          "nodeId": "beta-readiness-port-onboarding"
+        },
+        "sourceRef": "tlz://twilite.zone/tasks/beta-readiness/beta-onboarding-path/root.node",
         "sourceNodeId": "beta-onboarding-path-summary",
-        "sourcePayload": "node.web",
-        "countAsTask": false,
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task-graph-summary-view.node-class.node"
+        "sourcePayload": "node.web.detail",
+        "target": {
+          "endpoint": "tlz://twilite.zone/tasks/beta-readiness/beta-onboarding-path/root.node:root",
+          "ref": "tlz://twilite.zone/tasks/beta-readiness/beta-onboarding-path/root.node",
+          "mode": "navigate",
+          "portId": "root",
+          "label": "Open Beta Onboarding Path"
+        },
+        "authority": "navigate",
+        "intent": "external",
+        "visibilityRole": "browser",
+        "security": "prompt",
+        "memo": "Handshake-graph onboarding path for getting from curiosity to shared graph context quickly."
       },
       "ports": [
         {
@@ -2458,7 +4416,7 @@
     },
     {
       "id": "beta-readiness-port-payments",
-      "type": "task-summary",
+      "type": "portal",
       "label": "Payments Readiness",
       "position": {
         "x": -1040,
@@ -2469,13 +4427,25 @@
       "visible": true,
       "showLabel": false,
       "data": {
-        "memo": "Billing and subscription checklist for launch readiness.",
-        "intent": "external",
-        "sourceRef": "github://twilite-zone/public/tasks/beta-readiness/payments-readiness/root.node",
+        "identity": {
+          "graphId": "beta-readiness-task",
+          "nodeId": "beta-readiness-port-payments"
+        },
+        "sourceRef": "tlz://twilite.zone/tasks/beta-readiness/payments-readiness/root.node",
         "sourceNodeId": "payments-readiness-summary",
-        "sourcePayload": "node.web",
-        "countAsTask": false,
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task-graph-summary-view.node-class.node"
+        "sourcePayload": "node.web.detail",
+        "target": {
+          "endpoint": "tlz://twilite.zone/tasks/beta-readiness/payments-readiness/root.node:root",
+          "ref": "tlz://twilite.zone/tasks/beta-readiness/payments-readiness/root.node",
+          "mode": "navigate",
+          "portId": "root",
+          "label": "Open Payments Readiness"
+        },
+        "authority": "navigate",
+        "intent": "external",
+        "visibilityRole": "browser",
+        "security": "prompt",
+        "memo": "Billing and subscription checklist for launch readiness."
       },
       "ports": [
         {
@@ -2571,7 +4541,7 @@
     },
     {
       "id": "beta-readiness-port-launch-content",
-      "type": "task-summary",
+      "type": "portal",
       "label": "Customer Acquisition and Launch Content",
       "position": {
         "x": 1380,
@@ -2582,13 +4552,25 @@
       "visible": true,
       "showLabel": false,
       "data": {
-        "memo": "READMEs, product graph, subscriber-value graph, trial coordination, and the first customer acquisition push.",
-        "intent": "external",
-        "sourceRef": "github://twilite-zone/public/tasks/beta-readiness/launch-content/root.node",
+        "identity": {
+          "graphId": "beta-readiness-task",
+          "nodeId": "beta-readiness-port-launch-content"
+        },
+        "sourceRef": "tlz://twilite.zone/tasks/beta-readiness/launch-content/root.node",
         "sourceNodeId": "launch-content-summary",
-        "sourcePayload": "node.web",
-        "countAsTask": false,
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task-graph-summary-view.node-class.node"
+        "sourcePayload": "node.web.detail",
+        "target": {
+          "endpoint": "tlz://twilite.zone/tasks/beta-readiness/launch-content/root.node:root",
+          "ref": "tlz://twilite.zone/tasks/beta-readiness/launch-content/root.node",
+          "mode": "navigate",
+          "portId": "root",
+          "label": "Open Customer Acquisition and Launch Content"
+        },
+        "authority": "navigate",
+        "intent": "external",
+        "visibilityRole": "browser",
+        "security": "prompt",
+        "memo": "READMEs, product graph, subscriber-value graph, trial coordination, and the first customer acquisition push."
       },
       "ports": [
         {
@@ -2746,43 +4728,205 @@
             "name": "Checklist"
           }
         },
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -2887,7 +5031,7 @@
         "memo": "Visible node-class bridge for Goal.",
         "intent": "external",
         "bridge": {
-          "ref": "github://twilite-zone/public/library/classes/nodes/task-planning/goal.node-class.node",
+          "ref": "tlz://twilite.zone/library/classes/nodes/task-planning/goal.node-class.node",
           "resourceKind": "node-class",
           "key": "goal",
           "label": "Create",
@@ -3007,7 +5151,7 @@
         "memo": "Visible node-class bridge for Constraint.",
         "intent": "external",
         "bridge": {
-          "ref": "github://twilite-zone/public/library/classes/nodes/task-planning/constraint.node-class.node",
+          "ref": "tlz://twilite.zone/library/classes/nodes/task-planning/constraint.node-class.node",
           "resourceKind": "node-class",
           "key": "constraint",
           "label": "Create",
@@ -3127,7 +5271,7 @@
         "memo": "Visible node-class bridge for Decision.",
         "intent": "external",
         "bridge": {
-          "ref": "github://twilite-zone/public/library/classes/nodes/task-planning/decision.node-class.node",
+          "ref": "tlz://twilite.zone/library/classes/nodes/task-planning/decision.node-class.node",
           "resourceKind": "node-class",
           "key": "decision",
           "label": "Create",
@@ -3247,7 +5391,7 @@
         "memo": "Visible node-class bridge for Open Question.",
         "intent": "external",
         "bridge": {
-          "ref": "github://twilite-zone/public/library/classes/nodes/task-planning/open-question.node-class.node",
+          "ref": "tlz://twilite.zone/library/classes/nodes/task-planning/open-question.node-class.node",
           "resourceKind": "node-class",
           "key": "open-question",
           "label": "Create",
@@ -3367,7 +5511,7 @@
         "memo": "Visible node-class bridge for Task.",
         "intent": "external",
         "bridge": {
-          "ref": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node",
+          "ref": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node",
           "resourceKind": "node-class",
           "key": "task",
           "label": "Create",
@@ -3487,7 +5631,7 @@
         "memo": "Visible node-class bridge for Task Summary.",
         "intent": "external",
         "bridge": {
-          "ref": "github://twilite-zone/public/library/classes/nodes/task-planning/task-graph-summary-view.node-class.node",
+          "ref": "tlz://twilite.zone/library/classes/nodes/task-planning/task-graph-summary-view.node-class.node",
           "resourceKind": "node-class",
           "key": "task-summary",
           "label": "Create",
@@ -3607,7 +5751,7 @@
         "memo": "Hidden node-class bridge for Summary.",
         "intent": "external",
         "bridge": {
-          "ref": "github://twilite-zone/public/library/classes/nodes/task-planning/task-graph-summary.node-class.node",
+          "ref": "tlz://twilite.zone/library/classes/nodes/task-planning/task-graph-summary.node-class.node",
           "resourceKind": "node-class",
           "key": "summary",
           "label": "Create",
@@ -3713,7 +5857,7 @@
     },
     {
       "id": "beta-readiness-port-type-rendering",
-      "type": "task-summary",
+      "type": "portal",
       "label": "Type Rendering Precedence",
       "position": {
         "x": -160,
@@ -3724,13 +5868,25 @@
       "visible": true,
       "showLabel": false,
       "data": {
-        "memo": "Child task graph for deterministic renderer choice when multiple type interpretations are possible.",
-        "intent": "external",
-        "sourceRef": "github://twilite-zone/public/tasks/beta-readiness/type-rendering-precedence/root.node",
+        "identity": {
+          "graphId": "beta-readiness-task",
+          "nodeId": "beta-readiness-port-type-rendering"
+        },
+        "sourceRef": "tlz://twilite.zone/tasks/beta-readiness/type-rendering-precedence/root.node",
         "sourceNodeId": "type-rendering-summary",
-        "sourcePayload": "node.web",
-        "countAsTask": false,
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task-graph-summary-view.node-class.node"
+        "sourcePayload": "node.web.detail",
+        "target": {
+          "endpoint": "tlz://twilite.zone/tasks/beta-readiness/type-rendering-precedence/root.node:root",
+          "ref": "tlz://twilite.zone/tasks/beta-readiness/type-rendering-precedence/root.node",
+          "mode": "navigate",
+          "portId": "root",
+          "label": "Open Type Rendering Precedence"
+        },
+        "authority": "navigate",
+        "intent": "external",
+        "visibilityRole": "browser",
+        "security": "prompt",
+        "memo": "Child task graph for deterministic renderer choice when multiple type interpretations are possible."
       },
       "ports": [
         {
@@ -3840,7 +5996,7 @@
         "memo": "Hidden node-class bridge for Section.",
         "intent": "external",
         "bridge": {
-          "ref": "github://twilite-zone/public/library/classes/nodes/document-publishing/section.node-class.node",
+          "ref": "tlz://twilite.zone/library/classes/nodes/document-publishing/section.node-class.node",
           "resourceKind": "node-class",
           "key": "section",
           "label": "Create",
@@ -3967,43 +6123,205 @@
           "Image import is understandable and durable",
           "Video or embed support has a first intentional path"
         ],
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -4063,7 +6381,7 @@
     },
     {
       "id": "beta-readiness-port-media-authoring",
-      "type": "task-summary",
+      "type": "portal",
       "label": "Media Authoring Readiness",
       "position": {
         "x": 280,
@@ -4074,13 +6392,25 @@
       "visible": true,
       "showLabel": false,
       "data": {
-        "memo": "Media assets, image lifecycle, embed/video import, and authoring UX for beta.",
-        "intent": "external",
-        "sourceRef": "github://twilite-zone/public/tasks/beta-readiness/media-authoring/root.node",
+        "identity": {
+          "graphId": "beta-readiness-task",
+          "nodeId": "beta-readiness-port-media-authoring"
+        },
+        "sourceRef": "tlz://twilite.zone/tasks/beta-readiness/media-authoring/root.node",
         "sourceNodeId": "media-authoring-summary",
-        "sourcePayload": "node.web",
-        "countAsTask": false,
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task-graph-summary-view.node-class.node"
+        "sourcePayload": "node.web.detail",
+        "target": {
+          "endpoint": "tlz://twilite.zone/tasks/beta-readiness/media-authoring/root.node:root",
+          "ref": "tlz://twilite.zone/tasks/beta-readiness/media-authoring/root.node",
+          "mode": "navigate",
+          "portId": "root",
+          "label": "Open Media Authoring Readiness"
+        },
+        "authority": "navigate",
+        "intent": "external",
+        "visibilityRole": "browser",
+        "security": "prompt",
+        "memo": "Media assets, image lifecycle, embed/video import, and authoring UX for beta."
       },
       "ports": [
         {
@@ -4316,7 +6646,7 @@
     },
     {
       "id": "beta-readiness-section-platform",
-      "type": "section",
+      "type": "content",
       "label": "Platform Trust",
       "position": {
         "x": -1260,
@@ -4327,15 +6657,14 @@
       "visible": true,
       "showLabel": true,
       "data": {
-        "title": "Platform Trust",
-        "summary": "Identity, diagnostics, persistence, billing, and other trust boundaries that must work before beta.",
-        "level": "h2",
-        "anchor": "platform",
-        "status": "active",
-        "identity": {
-          "graphId": "beta-readiness-task"
+        "content": {
+          "kind": "markdown",
+          "value": "## Platform Trust\n\nIdentity, diagnostics, persistence, billing, and other trust boundaries that must work before beta."
         },
-        "classRef": "github://twilite-zone/public/library/classes/nodes/document-publishing/section.node-class.node"
+        "identity": {
+          "graphId": "beta-readiness-task",
+          "nodeId": "beta-readiness-section-platform"
+        }
       },
       "ports": [
         {
@@ -4431,7 +6760,7 @@
     },
     {
       "id": "beta-readiness-section-authoring",
-      "type": "section",
+      "type": "content",
       "label": "Canvas & Authoring",
       "position": {
         "x": -380,
@@ -4442,15 +6771,14 @@
       "visible": true,
       "showLabel": true,
       "data": {
-        "title": "Canvas & Authoring",
-        "summary": "The graph interaction, class, typography, and media workflows that make Twilite usable as a creative tool.",
-        "level": "h2",
-        "anchor": "authoring",
-        "status": "active",
-        "identity": {
-          "graphId": "beta-readiness-task"
+        "content": {
+          "kind": "markdown",
+          "value": "## Canvas & Authoring\n\nThe graph interaction, class, typography, and media workflows that make Twilite usable as a creative tool."
         },
-        "classRef": "github://twilite-zone/public/library/classes/nodes/document-publishing/section.node-class.node"
+        "identity": {
+          "graphId": "beta-readiness-task",
+          "nodeId": "beta-readiness-section-authoring"
+        }
       },
       "ports": [
         {
@@ -4546,7 +6874,7 @@
     },
     {
       "id": "beta-readiness-section-onboarding",
-      "type": "section",
+      "type": "content",
       "label": "Onboarding",
       "position": {
         "x": 720,
@@ -4557,15 +6885,14 @@
       "visible": true,
       "showLabel": true,
       "data": {
-        "title": "Onboarding",
-        "summary": "The shortest reliable path from first visit to a successful graph interaction.",
-        "level": "h2",
-        "anchor": "onboarding",
-        "status": "active",
-        "identity": {
-          "graphId": "beta-readiness-task"
+        "content": {
+          "kind": "markdown",
+          "value": "## Onboarding\n\nThe shortest reliable path from first visit to a successful graph interaction."
         },
-        "classRef": "github://twilite-zone/public/library/classes/nodes/document-publishing/section.node-class.node"
+        "identity": {
+          "graphId": "beta-readiness-task",
+          "nodeId": "beta-readiness-section-onboarding"
+        }
       },
       "ports": [
         {
@@ -4661,7 +6988,7 @@
     },
     {
       "id": "beta-readiness-section-launch",
-      "type": "section",
+      "type": "content",
       "label": "Launch",
       "position": {
         "x": 1400,
@@ -4672,15 +6999,14 @@
       "visible": true,
       "showLabel": true,
       "data": {
-        "title": "Launch",
-        "summary": "The public explanation and tutorial material that turns a working beta into an understandable release.",
-        "level": "h2",
-        "anchor": "launch",
-        "status": "active",
-        "identity": {
-          "graphId": "beta-readiness-task"
+        "content": {
+          "kind": "markdown",
+          "value": "## Launch\n\nThe public explanation and tutorial material that turns a working beta into an understandable release."
         },
-        "classRef": "github://twilite-zone/public/library/classes/nodes/document-publishing/section.node-class.node"
+        "identity": {
+          "graphId": "beta-readiness-task",
+          "nodeId": "beta-readiness-section-launch"
+        }
       },
       "ports": [
         {
@@ -4797,43 +7123,205 @@
           "An expired, wrong or reused code is refused with a clear message",
           "The development-only debug codes cannot be used on the live site"
         ],
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -4914,43 +7402,205 @@
           "A failed payment webhook or a run of server errors reaches the owner",
           "A missed backup is noticed"
         ],
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -5030,43 +7680,205 @@
           "The request behind the error is identified",
           "The error no longer appears on load on the live site"
         ],
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -5146,43 +7958,205 @@
           "Terms of service and a privacy policy are published at stable addresses",
           "Both are linked from sign-in, checkout and the footer"
         ],
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -5263,43 +8237,205 @@
           "The editor enforces it without surprises",
           "A free person can see how to upgrade"
         ],
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -5379,43 +8515,205 @@
           "First load time on a typical connection is measured and acceptable",
           "The front door, sign-in and checkout work on a phone-sized screen"
         ],
-        "classRef": "github://twilite-zone/public/library/classes/nodes/task-planning/task.node-class.node"
+        "classRef": "tlz://twilite.zone/library/classes/nodes/task-planning/task.node-class.node"
       },
       "ports": [
         {
+          "id": "previous",
+          "key": "previous",
+          "label": "previous",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 180,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "next",
+          "key": "next",
+          "label": "next",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 0,
+          "allowedEdgeTypes": [
+            "precedes"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "precedes"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "part-of",
+          "key": "part-of",
+          "label": "part-of",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 270,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": false
+          }
+        },
+        {
+          "id": "tasks",
+          "key": "tasks",
+          "label": "tasks",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 70,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "task"
+            ]
+          }
+        },
+        {
+          "id": "questions",
+          "key": "questions",
+          "label": "questions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 90,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "open-question"
+            ]
+          }
+        },
+        {
+          "id": "decisions",
+          "key": "decisions",
+          "label": "decisions",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 110,
+          "allowedEdgeTypes": [
+            "contains"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "contains"
+            ],
+            "repeatable": true,
+            "targetKinds": [
+              "decision"
+            ]
+          }
+        },
+        {
+          "id": "raises",
+          "key": "raises",
+          "label": "raises",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 30,
+          "allowedEdgeTypes": [
+            "raises"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "raises"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocked-by",
+          "key": "blocked-by",
+          "label": "blocked-by",
+          "direction": "output",
+          "dataType": "any",
+          "angle": 140,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "blocks",
+          "key": "blocks",
+          "label": "blocks",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 220,
+          "allowedEdgeTypes": [
+            "blocked-by"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "blocked-by"
+            ],
+            "repeatable": true
+          }
+        },
+        {
+          "id": "decided-by",
+          "key": "decided-by",
+          "label": "decided-by",
+          "direction": "input",
+          "dataType": "any",
+          "angle": 315,
+          "allowedEdgeTypes": [
+            "affects"
+          ],
+          "metadata": {
+            "semantic": true,
+            "roles": [
+              "affects"
+            ],
+            "repeatable": true
+          }
+        },
+        {
           "id": "root",
+          "key": "root",
           "label": "root",
           "direction": "bidirectional",
           "dataType": "any",
-          "angle": 210
-        },
-        {
-          "id": "top",
-          "label": "top",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 270
-        },
-        {
-          "id": "right",
-          "label": "right",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 0
-        },
-        {
-          "id": "bottom",
-          "label": "bottom",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 90
-        },
-        {
-          "id": "left",
-          "label": "left",
-          "direction": "bidirectional",
-          "dataType": "value",
-          "angle": 180
+          "angle": 250
         }
       ],
       "inputs": [
@@ -5480,8 +8778,8 @@
       "type": "structure",
       "source": "beta-readiness-overview",
       "target": "beta-readiness-goal",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "frames release",
       "style": {
         "curved": true,
@@ -5495,8 +8793,8 @@
       "type": "dependency",
       "source": "beta-readiness-decision",
       "target": "beta-readiness-goal",
-      "sourcePort": "right",
-      "targetPort": "left",
+      "sourcePort": "affects",
+      "targetPort": "decided-by",
       "label": "defines beta bar",
       "style": {
         "curved": true,
@@ -5510,8 +8808,8 @@
       "type": "dependency",
       "source": "beta-readiness-constraint",
       "target": "beta-readiness-goal",
-      "sourcePort": "left",
-      "targetPort": "right",
+      "sourcePort": "root",
+      "targetPort": "root",
       "label": "guards release",
       "style": {
         "curved": true,
@@ -5525,8 +8823,8 @@
       "type": "structure",
       "source": "beta-readiness-goal",
       "target": "beta-readiness-section-platform",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "root",
       "label": "platform trust",
       "style": {
         "curved": true,
@@ -5540,8 +8838,8 @@
       "type": "structure",
       "source": "beta-readiness-goal",
       "target": "beta-readiness-section-authoring",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "root",
       "label": "canvas and authoring",
       "style": {
         "curved": true,
@@ -5555,8 +8853,8 @@
       "type": "structure",
       "source": "beta-readiness-goal",
       "target": "beta-readiness-section-onboarding",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "root",
       "label": "onboarding",
       "style": {
         "curved": true,
@@ -5570,8 +8868,8 @@
       "type": "structure",
       "source": "beta-readiness-goal",
       "target": "beta-readiness-section-launch",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "root",
       "label": "launch",
       "style": {
         "curved": true,
@@ -5585,8 +8883,8 @@
       "type": "structure",
       "source": "beta-readiness-section-platform",
       "target": "beta-readiness-task-github",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "includes",
       "style": {
         "curved": true,
@@ -5600,8 +8898,8 @@
       "type": "structure",
       "source": "beta-readiness-section-platform",
       "target": "beta-readiness-task-diagnostics",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "includes",
       "style": {
         "curved": true,
@@ -5615,8 +8913,8 @@
       "type": "structure",
       "source": "beta-readiness-section-platform",
       "target": "beta-readiness-task-persistence",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "includes",
       "style": {
         "curved": true,
@@ -5630,8 +8928,8 @@
       "type": "structure",
       "source": "beta-readiness-section-platform",
       "target": "beta-readiness-task-payments",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "includes",
       "style": {
         "curved": true,
@@ -5645,8 +8943,8 @@
       "type": "structure",
       "source": "beta-readiness-section-authoring",
       "target": "beta-readiness-task-layout",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "includes",
       "style": {
         "curved": true,
@@ -5660,8 +8958,8 @@
       "type": "structure",
       "source": "beta-readiness-section-authoring",
       "target": "beta-readiness-task-cursor",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "includes",
       "style": {
         "curved": true,
@@ -5675,8 +8973,8 @@
       "type": "structure",
       "source": "beta-readiness-section-authoring",
       "target": "beta-readiness-task-layout-controls",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "includes",
       "style": {
         "curved": true,
@@ -5690,8 +8988,8 @@
       "type": "structure",
       "source": "beta-readiness-section-authoring",
       "target": "beta-readiness-task-classes",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "includes",
       "style": {
         "curved": true,
@@ -5705,8 +9003,8 @@
       "type": "structure",
       "source": "beta-readiness-section-authoring",
       "target": "beta-readiness-task-typography",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "includes",
       "style": {
         "curved": true,
@@ -5720,8 +9018,8 @@
       "type": "structure",
       "source": "beta-readiness-section-authoring",
       "target": "beta-readiness-task-media",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "includes",
       "style": {
         "curved": true,
@@ -5735,8 +9033,8 @@
       "type": "structure",
       "source": "beta-readiness-section-onboarding",
       "target": "beta-readiness-question",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "includes",
       "style": {
         "curved": true,
@@ -5750,8 +9048,8 @@
       "type": "structure",
       "source": "beta-readiness-section-onboarding",
       "target": "beta-readiness-task-onboarding",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "includes",
       "style": {
         "curved": true,
@@ -5765,8 +9063,8 @@
       "type": "structure",
       "source": "beta-readiness-section-launch",
       "target": "beta-readiness-task-launch-content",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "includes",
       "style": {
         "curved": true,
@@ -5777,11 +9075,11 @@
     },
     {
       "id": "beta-edge-github-diagnostics",
-      "type": "dependency",
+      "type": "precedes",
       "source": "beta-readiness-task-github",
       "target": "beta-readiness-task-diagnostics",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "next",
+      "targetPort": "previous",
       "label": "enables attribution",
       "style": {
         "curved": true,
@@ -5792,11 +9090,11 @@
     },
     {
       "id": "beta-edge-layout-controls",
-      "type": "dependency",
+      "type": "precedes",
       "source": "beta-readiness-task-layout",
       "target": "beta-readiness-task-layout-controls",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "next",
+      "targetPort": "previous",
       "label": "foundation for",
       "style": {
         "curved": true,
@@ -5807,11 +9105,11 @@
     },
     {
       "id": "beta-edge-question-onboarding",
-      "type": "dependency",
-      "source": "beta-readiness-question",
-      "target": "beta-readiness-task-onboarding",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "type": "blocked-by",
+      "source": "beta-readiness-task-onboarding",
+      "target": "beta-readiness-question",
+      "sourcePort": "blocked-by",
+      "targetPort": "blocks",
       "label": "resolved by",
       "style": {
         "curved": true,
@@ -5822,11 +9120,11 @@
     },
     {
       "id": "beta-edge-classes-onboarding",
-      "type": "dependency",
+      "type": "precedes",
       "source": "beta-readiness-task-classes",
       "target": "beta-readiness-task-onboarding",
-      "sourcePort": "right",
-      "targetPort": "left",
+      "sourcePort": "next",
+      "targetPort": "previous",
       "label": "supports authoring path",
       "style": {
         "curved": true,
@@ -5837,11 +9135,11 @@
     },
     {
       "id": "beta-edge-onboarding-launch",
-      "type": "dependency",
+      "type": "precedes",
       "source": "beta-readiness-task-onboarding",
       "target": "beta-readiness-task-launch-content",
-      "sourcePort": "right",
-      "targetPort": "left",
+      "sourcePort": "next",
+      "targetPort": "previous",
       "label": "provides user journey",
       "style": {
         "curved": true,
@@ -5852,11 +9150,11 @@
     },
     {
       "id": "beta-edge-media-launch",
-      "type": "dependency",
+      "type": "precedes",
       "source": "beta-readiness-task-media",
       "target": "beta-readiness-task-launch-content",
-      "sourcePort": "right",
-      "targetPort": "left",
+      "sourcePort": "next",
+      "targetPort": "previous",
       "label": "enables tutorial media",
       "style": {
         "curved": true,
@@ -5870,8 +9168,8 @@
       "type": "detail",
       "source": "beta-readiness-task-onboarding",
       "target": "beta-readiness-port-onboarding",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "root",
       "label": "details",
       "style": {
         "curved": true,
@@ -5889,8 +9187,8 @@
       "type": "detail",
       "source": "beta-readiness-task-payments",
       "target": "beta-readiness-port-payments",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "root",
       "label": "details",
       "style": {
         "curved": true,
@@ -5908,8 +9206,8 @@
       "type": "detail",
       "source": "beta-readiness-task-launch-content",
       "target": "beta-readiness-port-launch-content",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "root",
       "label": "details",
       "style": {
         "curved": true,
@@ -5927,8 +9225,8 @@
       "type": "detail",
       "source": "beta-readiness-task-classes",
       "target": "beta-readiness-port-type-rendering",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "root",
       "label": "rendering contract",
       "style": {
         "curved": true,
@@ -5946,8 +9244,8 @@
       "type": "detail",
       "source": "beta-readiness-task-media",
       "target": "beta-readiness-port-media-authoring",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "root",
       "label": "details",
       "style": {
         "curved": true,
@@ -5962,11 +9260,11 @@
     },
     {
       "id": "beta-edge-goal-summary",
-      "type": "structure",
+      "type": "contains",
       "source": "beta-readiness-goal",
       "target": "beta-readiness-summary",
-      "sourcePort": "right",
-      "targetPort": "bottom",
+      "sourcePort": "tasks",
+      "targetPort": "part-of",
       "label": "rolls up",
       "style": {
         "curved": true,
@@ -5980,7 +9278,7 @@
       "type": "detail",
       "source": "beta-readiness-summary",
       "target": "beta-readiness-root-port",
-      "sourcePort": "right",
+      "sourcePort": "root",
       "targetPort": "left",
       "label": "presents",
       "style": {
@@ -6170,8 +9468,8 @@
       "type": "structure",
       "source": "beta-readiness-section-platform",
       "target": "beta-readiness-task-email-sign-in",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "includes",
       "style": {
         "curved": true,
@@ -6185,8 +9483,8 @@
       "type": "structure",
       "source": "beta-readiness-section-platform",
       "target": "beta-readiness-task-backups-alerts",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "includes",
       "style": {
         "curved": true,
@@ -6200,8 +9498,8 @@
       "type": "structure",
       "source": "beta-readiness-section-platform",
       "target": "beta-readiness-task-console-403-cors",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "includes",
       "style": {
         "curved": true,
@@ -6215,8 +9513,8 @@
       "type": "structure",
       "source": "beta-readiness-section-launch",
       "target": "beta-readiness-task-legal-pages",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "includes",
       "style": {
         "curved": true,
@@ -6230,8 +9528,8 @@
       "type": "structure",
       "source": "beta-readiness-section-launch",
       "target": "beta-readiness-task-free-tier",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "includes",
       "style": {
         "curved": true,
@@ -6245,8 +9543,8 @@
       "type": "structure",
       "source": "beta-readiness-section-launch",
       "target": "beta-readiness-task-first-load-mobile",
-      "sourcePort": "bottom",
-      "targetPort": "top",
+      "sourcePort": "root",
+      "targetPort": "part-of",
       "label": "includes",
       "style": {
         "curved": true,
