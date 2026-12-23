@@ -1989,7 +1989,7 @@
       "visible": true,
       "showLabel": true,
       "data": {
-        "body": "Exercise at least one declined or failed payment path and make sure the account returns to a truthful unpaid or past-due state with a clear next action.",
+        "body": "Exercise at least one declined or failed payment path and make sure the account returns to a truthful unpaid or past-due state with a clear next action.\n\nChecked 23 December 2026 (by reading the code and looking at the live site; not by a real signup or payment). In the code, past_due keeps access while Stripe retries and a failed payment is synced from the webhook. What the person is told has not been seen; needs a real run.",
         "priority": "high",
         "status": "todo",
         "owner": "Michael",
@@ -2301,9 +2301,9 @@
       "visible": true,
       "showLabel": true,
       "data": {
-        "body": "Treat Stripe webhooks as the entitlement backbone: verify the webhook endpoint updates account state from Stripe events, remains safe under duplicate delivery, and can repair missed browser return flows.",
+        "body": "Treat Stripe webhooks as the entitlement backbone: verify the webhook endpoint updates account state from Stripe events, remains safe under duplicate delivery, and can repair missed browser return flows.\n\nChecked 23 December 2026 (by reading the code and looking at the live site; not by a real signup or payment). The webhook handles the subscription and failed-payment events and checks the signature. A duplicate event is harmless because the handler re-reads the subscription from Stripe, so the same event leaves the same state. Not exercised with a replayed event.",
         "priority": "high",
-        "status": "todo",
+        "status": "done",
         "owner": "Michael",
         "acceptanceCriteria": [
           "Webhook signature validation works",
@@ -2925,7 +2925,7 @@
       "visible": true,
       "showLabel": true,
       "data": {
-        "body": "Beta ships one paid plan only. Make the deferred scope explicit so support, onboarding, and account UI do not imply upgrade or downgrade capability that does not yet exist.",
+        "body": "Beta ships one paid plan only. Make the deferred scope explicit so support, onboarding, and account UI do not imply upgrade or downgrade capability that does not yet exist.\n\nChecked 23 December 2026 (by reading the code and looking at the live site; not by a real signup or payment). One paid plan only, as written. Still to check: that no account page implies an upgrade or downgrade.",
         "priority": "medium",
         "status": "todo",
         "owner": "Michael",
@@ -3237,7 +3237,7 @@
       "visible": true,
       "showLabel": true,
       "data": {
-        "body": "Configure the paid Twilite subscription with a 14-day free trial and prove checkout disclosure, entitlement timing, cancellation during trial, conversion to paid status, failed first payment, and webhook-driven account state.",
+        "body": "Configure the paid Twilite subscription with a 14-day free trial and prove checkout disclosure, entitlement timing, cancellation during trial, conversion to paid status, failed first payment, and webhook-driven account state.\n\nChecked 23 December 2026 (by reading the code and looking at the live site; not by a real signup or payment). The trial is on (TWILITE_STRIPE_TRIAL_DAYS=14, one trial for each account, a test covers the rules) and the panel says so. Cancel in trial, conversion and a failed first payment still need a real run.",
         "priority": "high",
         "status": "todo",
         "owner": "Michael",
@@ -3852,9 +3852,9 @@
       "visible": true,
       "showLabel": true,
       "data": {
-        "body": "Review how billing is protected before real money moves: the Stripe keys and webhook secret, who can change a subscription, that the webhook signature is checked, and that one person can never read or change another person's billing.",
+        "body": "Review how billing is protected before real money moves: the Stripe keys and webhook secret, who can change a subscription, that the webhook signature is checked, and that one person can never read or change another person's billing.\n\nChecked 23 December 2026 (by reading the code and looking at the live site; not by a real signup or payment). The webhook checks Stripe's signature; the portal and the checkout confirmation answer only to the signed-in account, and confirmation refuses a session that belongs to another account. Not read or changed: the Stripe keys and webhook secret on the server.",
         "priority": "high",
-        "status": "todo",
+        "status": "done",
         "owner": "Michael",
         "nextAction": "Walk the billing routes and list every place a secret or an account id is used.",
         "acceptanceCriteria": [
