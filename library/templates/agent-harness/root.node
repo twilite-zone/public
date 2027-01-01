@@ -20,7 +20,7 @@
         "y": 0
       },
       "width": 1500,
-      "height": 430,
+      "height": 480,
       "visible": true,
       "showLabel": false,
       "data": {
@@ -30,7 +30,7 @@
         },
         "content": {
           "kind": "markdown",
-          "value": "# Agent Harness Template\n\nAn agent is **who**. A workflow is **what steps**. A harness is **how to continue** under the recorded rules, evidence and owner gates. Bring your own authorized agent; Twilite provides the shared workspace.\n\n**Open an actual run** and use the bridged **Controller next action** Method. The run names its harness and carries either a JSON run record or a binding to its existing task cards. The Method reads the addressed harness and current run record, checks the next stage, and returns a recommendation. No global selected run, scheduler, dispatch, or writes.\n\n**Start a run** initializes an ordered generic workflow record. Save it separately in an authorized graph and bind the run and harness addresses. Task-based workspaces may instead instantiate their own task-based run template, preserving their native status cards.\n\n**The agent:** read the named station, evidence, role and policy; check current permissions and owner direction, perform only authorized work, record the result in the run, then ask the controller again. A saved decision is evidence, not permission.\n\n**Exports:** seven classes and three Methods: controller next action, start a run, derive the faces. Only the owner applies improvement proposals."
+          "value": "# Agent Harness Template\n\nAn agent is **who**. A workflow is **what steps**. A harness is **how to continue** under the recorded rules, evidence and owner gates. Bring your own authorized agent; Twilite provides the shared workspace.\n\n**Open an actual run** and use the bridged **Controller next action** Method. The run names its harness and carries either a JSON run record or a binding to its existing task cards. The Method reads the addressed harness and current run record, checks the next stage, and returns a recommendation. No global selected run, scheduler, dispatch, or writes.\n\n**Start a run** initializes an ordered generic workflow record. Save it separately in an authorized graph and bind the run and harness addresses. Task-based workspaces may instead instantiate their own task-based run template, preserving their native status cards.\n\n**The agent:** read the named station, evidence, role and policy; check current permissions and owner direction, perform only authorized work, record the result in the run, then ask the controller again. A saved decision is evidence, not permission.\n\n**Exports:** seven classes and four Methods: controller next action, start a run, derive the faces, and refresh the run record view. Only the owner applies improvement proposals.\n\n**Record presentation:** the example raw JSON node is hidden; the dashboard is a derived view. The controller still reads the original machine record. The display Method writes only the dashboard."
         }
       }
     },
@@ -433,14 +433,14 @@
     {
       "id": "agent-harness-template-run-record",
       "type": "content",
-      "label": "Example run record",
+      "label": "Example run record · data (hidden)",
       "position": {
         "x": 0,
         "y": 2600
       },
       "width": 700,
       "height": 480,
-      "visible": true,
+      "visible": false,
       "showLabel": false,
       "data": {
         "identity": {
@@ -463,7 +463,7 @@
         "y": 2600
       },
       "width": 700,
-      "height": 480,
+      "height": 690,
       "visible": true,
       "showLabel": false,
       "data": {
@@ -473,7 +473,7 @@
         },
         "content": {
           "kind": "markdown",
-          "value": "# Run binding · v1.1\n\nOne **content** node with `data.runRecord: true` and `data.content.kind: \"json\"` identifies an actual run. Never copy status into a second ledger.\n\n**Generic explicit record:** runId, runRef, harnessRef, workflowRef, optional agentRef and questionId, status, restarts, steps with id/kind/status/attempts. Use full addressed graph references. For a recorded passed owner gate, store approvalRef and approvalArtifactRef or approvalDigest; the owner/host still authorize effects separately.\n\n**Task projection:** recordKind = \"task-projection\", runId, runRef, harnessRef, workflowRef (or station-specific references), evidenceNodeIds, ordered steps with id, taskNodeId, stationRef, optional needsOwner, decisionNodeIds, attempts and elapsedMinutes. The task's native status/owner/blockedReason/criteria are authoritative; never mirror status. Use null for unknown historical counters. The binding order must match the actual precedes path. A template has template:true; set false only on a real named run and rebind all identifiers.\n\n**Protocol:** import the Controller Method with read/execute only into the run. Open that run and invoke it manually. It reads that run's binding and addressed harness; if using a local harness, a single explicit runRecordRef can point to a separate record. A collection is discovery, not a selected run. Read the returned stationRef and task/evidence/decision cards. Verify sources, current approval, exact revision and budgets before work. After authorized work update the actual run record/cards and invoke again.\n\n**Limits:** blocked/cancelled stop; waiting pauses; a failed validation gate obeys stop/restart policy; owner gates never retry automatically. Past recorded passes are not verified evidence; no method grants authority, executes an agent or persists state."
+          "value": "# Run binding · v1.1\n\nOne **content** node with `data.runRecord: true` and `data.content.kind: \"json\"` identifies an actual run. Never copy status into a second ledger.\n\n**Generic explicit record:** runId, runRef, harnessRef, workflowRef, optional agentRef and questionId, status, restarts, steps with id/kind/status/attempts. Use full addressed graph references. For a recorded passed owner gate, store approvalRef and approvalArtifactRef or approvalDigest; the owner/host still authorize effects separately.\n\n**Task projection:** recordKind = \"task-projection\", runId, runRef, harnessRef, workflowRef (or station-specific references), evidenceNodeIds, ordered steps with id, taskNodeId, stationRef, optional needsOwner, decisionNodeIds, attempts and elapsedMinutes. The task's native status/owner/blockedReason/criteria are authoritative; never mirror status. Use null for unknown historical counters. The binding order must match the actual precedes path. A template has template:true; set false only on a real named run and rebind all identifiers.\n\n**Protocol:** import the Controller Method with read/execute only into the run. Open that run and invoke it manually. It reads that run's binding and addressed harness; if using a local harness, a single explicit runRecordRef can point to a separate record. A collection is discovery, not a selected run. Read the returned stationRef and task/evidence/decision cards. Verify sources, current approval, exact revision and budgets before work. After authorized work update the actual run record/cards and invoke again.\n\n**Limits:** blocked/cancelled stop; waiting pauses; a failed validation gate obeys stop/restart policy; owner gates never retry automatically. Past recorded passes are not verified evidence; no method grants authority, executes an agent or persists state.\n\n**Dashboard:** keep the original JSON node hidden and add one content node with data.runRecordView = true and HTML content. Import Refresh run record view with read/update/execute, scoped to only its view node. Invoke on graph.changed; it regenerates from the current cards and never changes the binding, task, approval or evidence. The controller remains read-only."
         }
       }
     },
@@ -494,8 +494,8 @@
           "graphId": "agent-harness-template",
           "nodeId": "agent-harness-template-root",
           "name": "Agent Harness Template",
-          "description": "Reusable workspace policy and read-only next-action controller for separately addressed runs; no agent execution or permission grant.",
-          "version": "1.1.0",
+          "description": "Reusable harness with a read-only next-action controller and presentation-only run record dashboard.",
+          "version": "1.1.1",
           "updatedAt": "2026-12-30T21:35:38.099Z"
         },
         "intent": {
@@ -1222,7 +1222,8 @@
               "allowKeys": [
                 "agent-harness-template-controller-method",
                 "agent-harness-template-start-run-method",
-                "agent-harness-template-derive-method"
+                "agent-harness-template-derive-method",
+                "2c36253e-b827-4a0a-be3d-52323c2731d5"
               ]
             },
             "edgeClasses": {
@@ -1320,6 +1321,125 @@
               "agent-harness-template-detail",
               "agent-harness-template-summary",
               "agent-harness-template-icon"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "4e2254b0-6a41-4ae3-8259-05c42ded7fb6",
+      "type": "content",
+      "label": "Example run record",
+      "position": {
+        "x": 0,
+        "y": 2600
+      },
+      "width": 700,
+      "height": 690,
+      "visible": true,
+      "showLabel": false,
+      "style": {
+        "background": "#132439",
+        "color": "#eaf4fa",
+        "borderColor": "#39556a",
+        "borderWidth": 1,
+        "borderStyle": "solid",
+        "borderRadius": 12
+      },
+      "data": {
+        "runRecordView": true,
+        "content": {
+          "kind": "html",
+          "value": "<div style='container-type:inline-size;width:100%;height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif'><div style='box-sizing:border-box;width:100%;height:100%;overflow:auto;background:#132439;border:1px solid #39556a;border-top:5px solid #78e0ca;border-radius:12px;color:#eaf4fa;padding:4cqw;font:500 3.2cqw/1.38 system-ui;overflow-wrap:anywhere'><div style='font:800 2.9cqw/1.1 system-ui;letter-spacing:.13em;color:#78e0ca;text-transform:uppercase'>Run record</div><div style='font:840 5.4cqw/1.1 system-ui;letter-spacing:-.02em;margin:1.3cqw 0 2cqw'>example-run-1</div><div style='display:flex;align-items:baseline;justify-content:space-between;gap:1cqw'><div style='font:800 4.6cqw/1.15 system-ui'>1 / 4</div><span style='font-size:3cqw;color:#9bb2c7'>stations recorded done</span></div><div style='margin:.9cqw 0 2.4cqw;height:1.6cqw;background:#2b4154;border-radius:2cqw;overflow:hidden'><div style='width:25%;height:100%;background:#78e0ca;border-radius:2cqw'></div></div><div style='background:#1b3247;border:1px solid #39556a;border-left:4px solid #ffabaa;border-radius:9px;padding:2.6cqw;margin:2.6cqw 0'><div style='font:750 2.9cqw/1.15 system-ui;color:#78e0ca'>Failed · evaluate recovery</div><div style='font:800 4.35cqw/1.15 system-ui;margin:1cqw 0'>act</div><div style='color:#cbdce8;font-size:3.0cqw'>Placeholder: a tool call failed</div></div><div style='font:750 2.75cqw/1.1 system-ui;letter-spacing:.09em;text-transform:uppercase;color:#78e0ca;margin:2.8cqw 0 1.4cqw'>Stations</div><div style='display:flex;align-items:center;gap:2cqw;padding:1.5cqw 0;border-bottom:1px solid #39556a'><div style='min-width:0;flex:1'><div style='font:730 3.25cqw/1.17 system-ui;color:#eaf4fa'>collect</div><div style='font:500 2.75cqw/1.2 system-ui;color:#9bb2c7;margin-top:.4cqw'>1 attempt</div></div><span style='display:inline-block;white-space:nowrap;font:750 2.7cqw/1.05 system-ui;padding:1.0cqw 1.6cqw;border-radius:5cqw;background:#174135;color:#78e0b7'>Passed</span></div><div style='display:flex;align-items:center;gap:2cqw;padding:1.5cqw 0;border-bottom:1px solid #39556a'><div style='min-width:0;flex:1'><div style='font:730 3.25cqw/1.17 system-ui;color:#eaf4fa'>act</div><div style='font:500 2.75cqw/1.2 system-ui;color:#9bb2c7;margin-top:.4cqw'>1 attempt</div></div><span style='display:inline-block;white-space:nowrap;font:750 2.7cqw/1.05 system-ui;padding:1.0cqw 1.6cqw;border-radius:5cqw;background:#512c3a;color:#ffabaa'>Failed</span></div><div style='display:flex;align-items:center;gap:2cqw;padding:1.5cqw 0;border-bottom:1px solid #39556a'><div style='min-width:0;flex:1'><div style='font:730 3.25cqw/1.17 system-ui;color:#eaf4fa'>verify</div><div style='font:500 2.75cqw/1.2 system-ui;color:#9bb2c7;margin-top:.4cqw'>0 attempts</div></div><span style='display:inline-block;white-space:nowrap;font:750 2.7cqw/1.05 system-ui;padding:1.0cqw 1.6cqw;border-radius:5cqw;background:#293949;color:#b0bcd0'>Pending</span></div><div style='display:flex;align-items:center;gap:2cqw;padding:1.5cqw 0;border-bottom:1px solid #39556a'><div style='min-width:0;flex:1'><div style='font:730 3.25cqw/1.17 system-ui;color:#eaf4fa'>approve</div><div style='font:500 2.75cqw/1.2 system-ui;color:#9bb2c7;margin-top:.4cqw'>0 attempts</div></div><span style='display:inline-block;white-space:nowrap;font:750 2.7cqw/1.05 system-ui;padding:1.0cqw 1.6cqw;border-radius:5cqw;background:#293949;color:#b0bcd0'>Pending</span></div><div style='font:750 2.75cqw/1.1 system-ui;letter-spacing:.09em;text-transform:uppercase;color:#78e0ca;margin:2.8cqw 0 1.4cqw'>Run accounting</div><div style='color:#cbdce8;font-size:3cqw'>2 recorded attempts</div><div style='margin-top:2.8cqw;padding-top:1.5cqw;border-top:1px solid #39556a;font:620 2.65cqw/1.35 system-ui;color:#9bb2c7'>Derived from saved run cards. Invoke controller for current recommendation; recorded status is not approval.</div></div></div>"
+        },
+        "identity": {
+          "graphId": "agent-harness-template",
+          "nodeId": "4e2254b0-6a41-4ae3-8259-05c42ded7fb6"
+        }
+      }
+    },
+    {
+      "id": "2c36253e-b827-4a0a-be3d-52323c2731d5",
+      "type": "method",
+      "label": "Refresh run record view",
+      "position": {
+        "x": 2560,
+        "y": 4360
+      },
+      "width": 560,
+      "height": 210,
+      "visible": true,
+      "showLabel": true,
+      "ports": [
+        {
+          "id": "call",
+          "key": "call",
+          "label": "Call",
+          "direction": "input",
+          "dataType": "event",
+          "angle": 180
+        },
+        {
+          "id": "result",
+          "key": "result",
+          "label": "Result",
+          "direction": "output",
+          "dataType": "value",
+          "angle": 0
+        },
+        {
+          "id": "invokes",
+          "key": "invokes",
+          "label": "invokes",
+          "direction": "input",
+          "dataType": "event",
+          "angle": 180
+        }
+      ],
+      "handles": [
+        {
+          "id": "call",
+          "key": "call",
+          "label": "Call",
+          "direction": "input",
+          "dataType": "event",
+          "angle": 180,
+          "portId": "call"
+        },
+        {
+          "id": "result",
+          "key": "result",
+          "label": "Result",
+          "direction": "output",
+          "dataType": "value",
+          "angle": 0,
+          "portId": "result"
+        },
+        {
+          "id": "invokes",
+          "key": "invokes",
+          "label": "invokes",
+          "direction": "input",
+          "dataType": "event",
+          "angle": 180,
+          "portId": "invokes"
+        }
+      ],
+      "data": {
+        "identity": {
+          "graphId": "agent-harness-template",
+          "nodeId": "2c36253e-b827-4a0a-be3d-52323c2731d5"
+        },
+        "scriptName": "Derive run record dashboard v1",
+        "parameters": [],
+        "source": "// Derive Run record dashboard v1 — presentation only. No reads outside focused graph, no changes to raw binding, task, decision or evidence.\nconst nodes = await api.getNodes();\nconst records = nodes.filter(n => n.data?.runRecord === true);\nconst views = nodes.filter(n => n.type === 'content' && n.data?.runRecordView === true);\nif (views.length !== 1) return { updated: [], error: 'Exactly one run dashboard must exist.' };\nconst view = views[0];\nconst clean = v => typeof v === 'string' ? v.trim() : '';\nconst esc = v => clean(String(v ?? '')).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/'/g,'&#39;').replace(/\"/g,'&quot;');\nconst trim = (v,max=100) => {const s=clean(v);return s.length>max?s.slice(0,max-1)+'…':s;};\nconst href = v => /^(github|tlz|https?):\\/\\/[^\\s<>\"']+$/.test(clean(v)) ? clean(v) : '';\nconst link = (v,label) => href(v) ? \"<a href='\"+esc(href(v))+\"' style='color:#91ddd6;text-decoration:underline;text-underline-offset:3px'>\"+esc(label)+\"</a>\" : esc(label);\nconst css = {\n  fg:'#eaf4fa', muted:'#9bb2c7', muted2:'#cbdce8', bg:'#132439', panel:'#1b3247', border:'#39556a', accent:'#78e0ca',\n  ok:'#78e0b7', bad:'#ffabaa', warn:'#ffd49b', dim:'#b0bcd0'\n};\nconst colors = {done:[css.ok,'#174135','Done'],passed:[css.ok,'#174135','Passed'],todo:[css.dim,'#293949','To do'],pending:[css.dim,'#293949','Pending'],'in-progress':[css.accent,'#174752','In progress'],running:[css.accent,'#174752','Running'],blocked:[css.bad,'#512c3a','Blocked'],waiting:[css.warn,'#503f2e','Waiting'],'waiting-owner':[css.warn,'#503f2e','Owner gate'],failed:[css.bad,'#512c3a','Failed'],'timed-out':[css.bad,'#512c3a','Timed out'],cancelled:[css.dim,'#403746','Cancelled'],skipped:[css.dim,'#403746','Skipped'],decided:[css.ok,'#174135','Recorded'],proposed:[css.warn,'#503f2e','Proposed']};\nconst pill = (state, special='') => {const p=colors[state]||[css.bad,'#512c3a','Unknown'];return \"<span style='display:inline-block;white-space:nowrap;font:750 2.7cqw/1.05 system-ui;padding:1.0cqw 1.6cqw;border-radius:5cqw;background:\"+p[1]+\";color:\"+p[0]+\"'>\"+esc(special||p[2])+\"</span>\";};\nconst header = (label)=>\"<div style='font:750 2.75cqw/1.1 system-ui;letter-spacing:.09em;text-transform:uppercase;color:\"+css.accent+\";margin:2.8cqw 0 1.4cqw'>\"+esc(label)+\"</div>\";\nconst count = v => (typeof v==='number' || (typeof v==='string'&&v.trim()!==''))&&Number.isSafeInteger(Number(v))&&Number(v)>=0 ? Number(v) : null;\nconst frame=(body)=>\"<div style='container-type:inline-size;width:100%;height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif'><div style='box-sizing:border-box;width:100%;height:100%;overflow:auto;background:\"+css.bg+\";border:1px solid \"+css.border+\";border-top:5px solid \"+css.accent+\";border-radius:12px;color:\"+css.fg+\";padding:4cqw;font:500 3.2cqw/1.38 system-ui;overflow-wrap:anywhere'>\"+body+\"</div></div>\";\nasync function write(html,report){\n  if(view.data?.content?.value===html&&view.data?.content?.kind==='html')return {...report,updated:[],unchanged:true};\n  await api.updateNode(view.id,{data:{...view.data,content:{kind:'html',value:html}}});\n  return {...report,updated:[view.id]};\n}\nlet record=null;\nif(records.length===1){try{record=JSON.parse(records[0].data.content.value);if(!record||typeof record!=='object'||Array.isArray(record))record=null;}catch(_){}}\nif(!record||!Array.isArray(record.steps)||!record.steps.length){\n  return await write(frame(header('Run record')+\"<div style='font:800 5cqw/1.2 system-ui;color:\"+css.bad+\"'>Record unavailable</div><p>Inspect the single machine-readable run binding. No status has been inferred.</p>\"),{error:'Invalid or missing run binding'});\n}\nconst byId=new Map(nodes.map(n=>[n.id,n]));\nconst projection=record.recordKind==='task-projection';\nconst stages=record.steps.map(s=>{\n  if(!s||typeof s!=='object')return {id:'',title:'Invalid binding',state:'unknown',owner:'',attempts:null,stationRef:'',blocked:'',needsOwner:false};\n  const n=projection?byId.get(s.taskNodeId):null;\n  const missing=projection&&(!n||n.type!=='task');\n  return {id:clean(s.id),title:missing?('Missing station: '+clean(s.id)):projection?(clean(n.label)||clean(s.id)):(clean(s.title)||clean(s.id)),state:missing?'unknown':projection?clean(n.data?.status):clean(s.status),\n    owner:projection?clean(n?.data?.owner):clean(s.actor||s.ownerName),attempts:count(s.attempts),stationRef:clean(s.stationRef),blocked:projection?clean(n?.data?.blockedReason):clean(s.lastError),\n    needsOwner:s.needsOwner===true||(s.kind==='gate'&&s.owner===true)};\n});\nconst finished=s=>s.state==='done'||s.state==='passed'||s.state==='skipped';\nconst done=stages.filter(s=>s.state==='done'||s.state==='passed').length, skipped=stages.filter(s=>s.state==='skipped').length;\nconst next=stages.find(s=>!finished(s)),template=record.template===true;\nconst invalid=stages.some(s=>!colors[s.state]||!s.id)||new Set(stages.map(s=>s.id)).size!==stages.length;\nconst runTitle=template?'Factory run template':projection?(nodes.find(n=>n.type==='root')?.data?.identity?.name||clean(record.runId)):(clean(record.runId)||'Generic run');\nconst decisionIds=[...new Set(record.steps.flatMap(s=>Array.isArray(s?.decisionNodeIds)?s.decisionNodeIds:[]))];\nconst evidenceIds=[...new Set(Array.isArray(record.evidenceNodeIds)?record.evidenceNodeIds:[])];\nconst known=stages.filter(s=>s.attempts!==null),total=known.reduce((a,s)=>a+s.attempts,0);\nconst pct=Math.round((done+skipped)*100/stages.length);\nlet actionLabel='Inspect record', actionText='Check the current recorded state before action.';\nif(template){actionLabel='Template · not a run';actionText='Instantiate and bind this template before continuing.';}\nelse if(invalid){actionLabel='Binding needs attention';actionText='Check missing or invalid station references.';}\nelse if(['done','stopped','blocked','cancelled'].includes(clean(record.status))&&!projection){actionLabel='Recorded '+record.status;actionText='Verify evidence and owner closure; do not advance.';}\nelse if(!next){actionLabel='Owner closure';actionText='All stations are recorded finished. Verify evidence and obtain owner acceptance.';}\nelse if(['blocked','cancelled','failed','timed-out'].includes(next.state)){actionLabel=next.state==='blocked'?'Blocked · do not advance':next.state==='failed'?'Failed · evaluate recovery':next.state==='timed-out'?'Timed out · evaluate recovery':'Cancelled · do not advance';actionText=trim(next.blocked,170)||'Check the recorded reason and current owner direction.';}\nelse if(['waiting','waiting-owner','running','in-progress'].includes(next.state)){actionLabel='Waiting / in progress';actionText=trim(next.blocked,170)||'Confirm the active agent or waiting condition before resuming.';}\nelse if(next.needsOwner){actionLabel='Owner direction required';actionText='Check the linked decisions and evidence. No action is authorized by this view.';}\nelse{actionLabel='Next recorded station';actionText='Invoke Next station · harness for the current controller recommendation.';}\nconst section = \"<div style='background:\"+css.panel+\";border:1px solid \"+css.border+\";border-left:4px solid \"+(next&&['blocked','failed','cancelled','timed-out'].includes(next.state)?css.bad:css.accent)+\";border-radius:9px;padding:2.6cqw;margin:2.6cqw 0'><div style='font:750 2.9cqw/1.15 system-ui;color:\"+css.accent+\"'>\"+esc(actionLabel)+\"</div>\"+(next?\"<div style='font:800 4.35cqw/1.15 system-ui;margin:1cqw 0'>\"+link(next.stationRef,next.title)+\"</div>\":\"\")+\"<div style='color:\"+css.muted2+\";font-size:3.0cqw'>\"+esc(actionText)+\"</div></div>\";\nconst rows=stages.map(s=>\"<div style='display:flex;align-items:center;gap:2cqw;padding:1.5cqw 0;border-bottom:1px solid \"+css.border+\"'><div style='min-width:0;flex:1'><div style='font:730 3.25cqw/1.17 system-ui;color:\"+css.fg+\"'>\"+esc(s.title)+\"</div>\"+((s.owner||s.attempts!==null)?\"<div style='font:500 2.75cqw/1.2 system-ui;color:\"+css.muted+\";margin-top:.4cqw'>\"+esc([trim(s.owner,66),s.attempts!==null?s.attempts+' attempt'+(s.attempts===1?'':'s'):''].filter(Boolean).join(' · '))+\"</div>\":\"\")+\"</div>\"+pill(s.state)+\"</div>\").join('');\nconst decisions=decisionIds.map(id=>{const n=byId.get(id);return \"<div style='display:flex;align-items:center;gap:2cqw;padding:1.2cqw 0;border-bottom:1px solid \"+css.border+\"'><span style='flex:1;font:650 3.0cqw/1.18 system-ui'>\"+esc(n?.label||'Missing decision reference')+\"</span>\"+pill(clean(n?.data?.status))+\"</div>\";}).join('');\nconst evidence=evidenceIds.map(id=>{const n=byId.get(id);return \"<div style='font:550 2.9cqw/1.25 system-ui;color:\"+css.muted2+\";padding:.35cqw 0'>• \"+esc(n?.label||'Missing evidence reference')+\"</div>\";}).join('');\nconst budget=known.length===stages.length?total+\" recorded attempt\"+(total===1?'':'s'):known.length?total+\" recorded · \"+(stages.length-known.length)+\" station counts unknown\":\"Historical attempt counts not recorded\";\nlet body=\"<div style='font:800 2.9cqw/1.1 system-ui;letter-spacing:.13em;color:\"+css.accent+\";text-transform:uppercase'>Run record</div><div style='font:840 5.4cqw/1.1 system-ui;letter-spacing:-.02em;margin:1.3cqw 0 2cqw'>\"+esc(runTitle)+\"</div>\";\nbody+=\"<div style='display:flex;align-items:baseline;justify-content:space-between;gap:1cqw'><div style='font:800 4.6cqw/1.15 system-ui'>\"+done+\" / \"+stages.length+\"</div><span style='font-size:3cqw;color:\"+css.muted+\"'>stations recorded done\"+(skipped?\" · \"+skipped+\" skipped\":\"\")+\"</span></div><div style='margin:.9cqw 0 2.4cqw;height:1.6cqw;background:#2b4154;border-radius:2cqw;overflow:hidden'><div style='width:\"+pct+\"%;height:100%;background:\"+css.accent+\";border-radius:2cqw'></div></div>\";\nbody+=section+header('Stations')+rows;\nif(decisionIds.length)body+=header('Owner decisions · recorded')+decisions;\nif(evidenceIds.length)body+=header('Evidence · '+evidenceIds.length+' linked')+evidence;\nbody+=header('Run accounting')+\"<div style='color:\"+css.muted2+\";font-size:3cqw'>\"+esc(budget)+\"</div>\"+(href(record.harnessRef)?\"<div style='margin-top:.8cqw;font-size:3cqw'>\"+link(record.harnessRef,'Open shared harness policy')+\"</div>\":\"\");\nbody+=\"<div style='margin-top:2.8cqw;padding-top:1.5cqw;border-top:1px solid \"+css.border+\";font:620 2.65cqw/1.35 system-ui;color:\"+css.muted+\"'>Derived from saved run cards. Invoke controller for current recommendation; recorded status is not approval.</div>\";\nreturn await write(frame(body),{recordId:records[0].id,runId:record.runId,recordedDone:done,stationCount:stages.length,firstUnfinished:next?.id||null,attemptsRecorded:known.length});\n",
+        "allowMutations": true,
+        "dryRun": false,
+        "effects": [
+          {
+            "kind": "update-node",
+            "targets": [
+              "4e2254b0-6a41-4ae3-8259-05c42ded7fb6"
             ]
           }
         ]
@@ -1584,6 +1704,19 @@
       "targetPort": "root",
       "label": "",
       "data": {}
+    },
+    {
+      "id": "14db2c9b-0a87-4dd2-ac3d-396b8e365c51",
+      "type": "invokes",
+      "source": "agent-harness-template-root",
+      "target": "2c36253e-b827-4a0a-be3d-52323c2731d5",
+      "sourcePort": "event:graph.changed",
+      "targetPort": "invokes",
+      "label": "refresh record view",
+      "style": {},
+      "data": {
+        "classRef": "tlz://twilite.zone/library/edges/invokes/root.node"
+      }
     }
   ],
   "groups": [],
